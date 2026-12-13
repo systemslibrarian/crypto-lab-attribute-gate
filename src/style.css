@@ -88,6 +88,50 @@ body {
   text-underline-offset: 0.15em;
 }
 
+.challenge-callout {
+  margin: -0.35rem 0 1.5rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: color-mix(in oklab, var(--accent) 8%, var(--panel));
+}
+
+#app .challenge-callout a {
+  display: block;
+  padding: 0.8rem 1rem;
+  color: var(--text);
+  font-weight: 800;
+  text-decoration-color: var(--accent);
+}
+
+.challenge-panel {
+  min-height: 18rem;
+}
+
+.lecture-reading {
+  margin-top: 1.25rem;
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.reading-list {
+  display: grid;
+  gap: 1rem;
+  padding-left: 1.4rem;
+}
+
+.reading-refs {
+  display: block;
+  color: var(--accent-dim);
+  font-weight: 800;
+}
+
+.reading-why {
+  margin: 0.35rem 0 0;
+  color: var(--text-dim);
+}
+
 #app a:hover {
   color: var(--text);
 }

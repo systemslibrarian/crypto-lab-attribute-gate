@@ -17,7 +17,9 @@ brief.md
 
 # Python venv for the independent verifier.
 verification/.venv/
+python/.venv/
 __pycache__/
+*.py[cod]
 chat.md
 
 # written by scripts/mutations.mjs on every run; CI uploads it as an artifact

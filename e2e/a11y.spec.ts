@@ -6,6 +6,7 @@ import {
   NARROW,
   REFLOW,
   reportCollected,
+  scan,
   watchPageErrors,
 } from './gate';
 
@@ -65,4 +66,19 @@ test('no WCAG A/AA violations at 280px — reflow headroom below the 320px thres
   expect(errors, errors.join('\n')).toEqual([]);
   expectBaselineNotStale();
   reportCollected();
+});
+
+test('Challenge result and Further reading have no WCAG A/AA violations in the supported theme', async ({ page }) => {
+  test.setTimeout(300_000);
+  const errors = watchPageErrors(page);
+  await boot(page);
+  await page.locator('.challenge-callout a').click();
+  await expect(page.locator('#student-code')).toBeVisible();
+  await page.locator('#student-code').fill('def build_input() -> bytes:\n    return bytes([0, 0, 1])\n');
+  await page.locator('#student-trials').fill('10');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 180_000 });
+  await expect(page.locator('#lecture-reading')).toBeVisible();
+  await scan(page, 'Challenge complete and Further reading visible');
+  expect(errors, errors.join('\n')).toEqual([]);
 });

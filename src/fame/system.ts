@@ -132,7 +132,7 @@ export const DEFAULT_PEOPLE: readonly { name: string; attributes: string[] }[] =
   { name: 'Eve', attributes: ['Cardiology'] },
 ];
 
-/** Attributes the policy builder offers. Large-universe: any string would work. */
+/** Starter attributes for the builder; FAME itself has a large universe. */
 export const ATTRIBUTE_UNIVERSE: readonly string[] = [
   'Doctor',
   'Cardiology',

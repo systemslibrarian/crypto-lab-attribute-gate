@@ -20,6 +20,8 @@ RW15 addresses the single-authority escrow boundary. `Doctor@Hospital` and `Card
 
 The epoch lesson addresses a different lifecycle problem. A fresh epoch attribute is required in every new policy, a complete current-epoch FAME key is withheld from a revoked holder, and an owner who can recover the DEK replaces selected access headers without rewriting payload bytes. Saved old keys and headers still open saved old data, and replay is stopped only when a separately trusted checkpoint rejects the old header.
 
+The final **Challenge** lets a student write `build_input() -> bytes` in Python and select the global, Doctor and Cardiology pieces of a candidate key assembled from Bob and Eve. Every trial performs fresh FAME setup, issues the two individually insufficient keys, encrypts a fresh record under `Doctor AND Cardiology`, and accepts only if the real FAME → HKDF → AES-GCM path authenticates it. Python runs in a dedicated worker; authority secrets and record keys remain inside the browser game.
+
 ### The exact primitives
 
 | Layer | Primitive | Source |
@@ -79,6 +81,8 @@ RW15 proves static, non-adaptive security in the random-oracle model under the p
 10. **Issue attributes independently with RW15.** Hospital and Board run separate authority setups. Their components for one byte-exact GID open an `AND` policy; a raw adversarial decryption that selects one row from each of two different GIDs satisfies the labels but fails cryptographically. A compromised Hospital authority opens a Hospital-only policy yet cannot manufacture Board's component for the two-authority policy. The repeated-attribute fixture also shows the difference from FAME: RW15 reuses one logical `STUDENT@UT` key across two rows instead of inventing occurrence suffixes.
 
 11. **Advance an epoch, then account for modeled update work and retained copies.** Bob's old key still opens the epoch-1 snapshot after revocation. Alice receives a complete epoch-2 key and opens the current header; Bob does not. Owner-assisted rewrap replaces the FAME capsule and wrapped DEK while the AES-GCM payload remains byte-for-byte unchanged. A saved old header still works without external freshness state, while the current trusted checkpoint detects that rollback. The panel reports actual key generations, header encryptions, owner unwraps, DEK wraps, payload encryptions and bytes rewritten.
+
+12. **Challenge — build a collusion splice in Python.** Return three selector bytes choosing which holder supplies the global, Doctor and Cardiology key material. The strongest valid splice has both policy rows but still fails authentication because the holders' independent randomizers do not cancel. Repeated runs use fresh setup, keys, ciphertexts, records and run identifiers; a measured failure is scoped to this toy attack game, not presented as a security proof.
 
 ---
 
@@ -169,10 +173,21 @@ npm run build      # tsc --noEmit && vite build
 npm test           # Vitest: the full unit and KAT suite
 npm run test:a11y  # axe-core WCAG 2.1 A/AA gate against the production build
 npm run test:claims # the page-tells-the-truth suite
+npm run test:challenge-mutations # Tier A Challenge condition mutations
 npx playwright install chromium   # once, before either browser suite
 ```
 
 `npm run vectors:update` regenerates `vectors/fame-vectors.json`. The default test path only ever compares against it.
+
+The downloadable `python/` kit mirrors the browser contract with `oracle.py`, `run_game.py`, a starter, the strongest-splice solution, fixtures and five native tests. Its exponent-level FAME model independently checks the construction's algebra and uses `cryptography` for HKDF and AES-GCM; the browser remains the authoritative real BLS12-381 implementation.
+
+## Primary Sources
+
+- **Exhibits 1 and 5; Challenge:** Shashank Agrawal and Melissa Chase, “FAME,” *Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security*, 2017, pp. 665–682 — [doi:10.1145/3133956.3134014](https://doi.org/10.1145/3133956.3134014).
+- **Exhibits 1 and 5; Challenge:** John Bethencourt, Amit Sahai and Brent Waters, “Ciphertext-Policy Attribute-Based Encryption,” *2007 IEEE Symposium on Security and Privacy*, 2007, pp. 321–334 — [doi:10.1109/SP.2007.11](https://doi.org/10.1109/SP.2007.11).
+- **Exhibit 9:** Long Meng, Liqun Chen, Yangguang Tian and Mark Manulis, “FABESA: Fast (and Anonymous) Attribute-Based Encryption under Standard Assumption,” *Proceedings of the 2024 ACM SIGSAC Conference on Computer and Communications Security*, 2024, pp. 4688–4702 — [doi:10.1145/3658644.3670321](https://doi.org/10.1145/3658644.3670321).
+- **Exhibit 10:** Yannis Rouselakis and Brent Waters, “Efficient Statically-Secure Large-Universe Multi-Authority Attribute-Based Encryption,” *Lecture Notes in Computer Science*, 2015, pp. 315–332 — [doi:10.1007/978-3-662-47854-7_19](https://doi.org/10.1007/978-3-662-47854-7_19).
+- **Exhibit 11:** Kwangsu Lee, Seung Geol Choi, Dong Hoon Lee, Jong Hwan Park and Moti Yung, “Self-updatable encryption: Time constrained access control with hidden attributes and better efficiency,” *Theoretical Computer Science* 667, 2017, pp. 51–92 — [doi:10.1016/j.tcs.2016.12.027](https://doi.org/10.1016/j.tcs.2016.12.027).
 
 ---
 
@@ -189,7 +204,7 @@ npx playwright install chromium   # once, before either browser suite
 
 ## Build & Verify
 
-**226 unit tests pass** across eight Vitest files. The separate browser claims suite and accessibility gate cover the production page at desktop, 380px and the 280px reflow-headroom width.
+**234 unit tests pass** across ten Vitest files, alongside five native Python-kit tests. The 48 browser checks cover the production page, the Challenge and Further reading, including the existing accessibility gate at desktop, 380px and the 280px reflow-headroom width plus the Challenge result in the lab's supported dark theme.
 
 | Suite | What it covers |
 |---|---|
@@ -201,8 +216,12 @@ npx playwright install chromium   # once, before either browser suite
 | `src/fabesa/fabesa.test.ts` | Canonical encodings; independently recomputed Figure 5 Setup, KeyGen, Encrypt and Decrypt equations; public/hidden payload boundaries; bounded candidate enumeration; the tag oracle; authority, tampering and malformed-input negatives |
 | `src/rw15/rw15.test.ts` | Exact asymmetric RW15 equations, independent share/row-term reconstruction, same- and cross-GID paths, repeated attributes, compromised-issuer boundaries, malformed inputs, component tampering and the hybrid wrapper |
 | `src/revocation/epoch.test.ts` | Complete-key reissue, revoked/current and retained/old access, owner-assisted header rewrap, rollback checkpoints, both escrow paths, cross-user pooling, authenticated metadata and executed cost accounting |
+| `src/attribute-challenge.test.ts` | Fresh setup and records, all eight selector inputs, strict return-schema rejection, successful coherent-key control, strongest-splice rejection and the browser/Python fixture contract |
+| `src/reading.test.ts` | Pinned DOI order, exhibit identifiers, shared renderer output and result-region decimal-fraction hygiene |
 | `e2e/a11y.spec.ts` | The WCAG 2.1 A/AA gate, driven through every state the page renders, at desktop, 380px and 280px |
 | `e2e/claims.spec.ts` | Whether the page tells the truth — see below |
+| `e2e/student-challenge.spec.ts` | Shared identity and order, lazy runtime loading, fresh reruns, fail-closed causes, timeout recovery, code-only sharing and the measured collusion controls |
+| `e2e/reading.spec.ts` | Initially visible Further reading outside `main`, in pinned DOI order, both before and after Challenge navigation |
 
 ### On known-answer tests
 

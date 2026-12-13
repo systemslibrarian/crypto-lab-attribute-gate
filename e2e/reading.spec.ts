@@ -1,0 +1,25 @@
+import { expect, test } from '@playwright/test';
+
+const links = [
+  ['doi:10.1145/3133956.3134014', 'https://doi.org/10.1145/3133956.3134014'],
+  ['doi:10.1145/3658644.3670321', 'https://doi.org/10.1145/3658644.3670321'],
+  ['doi:10.1007/978-3-662-47854-7_19', 'https://doi.org/10.1007/978-3-662-47854-7_19'],
+  ['doi:10.1016/j.tcs.2016.12.027', 'https://doi.org/10.1016/j.tcs.2016.12.027'],
+  ['doi:10.1109/SP.2007.11', 'https://doi.org/10.1109/SP.2007.11'],
+] as const;
+
+test('Further reading is visible outside main in pinned order on initial load and with Challenge selected', async ({ page }) => {
+  await page.goto('.');
+  await expect(page.locator('html')).toHaveAttribute('data-app-ready', 'true', { timeout: 180_000 });
+  const section = page.locator('#lecture-reading');
+  await expect(section).toBeVisible();
+  await expect(section.getByRole('heading', { name: 'Further reading' })).toBeVisible();
+  expect(await section.evaluate((node) => node.closest('main'))).toBeNull();
+  const rendered = section.locator('li > a');
+  await expect(rendered).toHaveCount(links.length);
+  await expect(rendered).toHaveText(links.map(([text]) => text));
+  for (const [index, [, href]] of links.entries()) await expect(rendered.nth(index)).toHaveAttribute('href', href);
+  await page.goto('./#challenge');
+  await expect(page.locator('#student-code')).toBeVisible();
+  await expect(section).toBeVisible();
+});

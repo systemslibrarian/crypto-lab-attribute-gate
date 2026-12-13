@@ -1,9 +1,19 @@
 import { defineConfig, configDefaults } from 'vitest/config';
+import pyodideAssets from 'crypto-lab-hidden-bit/vite-pyodide';
+import pythonKit from 'crypto-lab-hidden-bit/vite-python-kit';
 
 // base must match the GitHub Pages project subpath:
 // https://systemslibrarian.github.io/crypto-lab-attribute-gate/
 export default defineConfig({
   base: '/crypto-lab-attribute-gate/',
+  plugins: [
+    pyodideAssets(),
+    pythonKit({ fileName: 'attribute-gate-python-kit.zip', prefix: 'attribute-gate-python-kit' }),
+  ],
+  build: {
+    sourcemap: true,
+    rollupOptions: { input: { index: 'index.html' } },
+  },
   test: {
     // Colocated unit tests only; the Playwright specs in e2e/ are not Vitest tests.
     include: ['src/**/*.test.ts'],

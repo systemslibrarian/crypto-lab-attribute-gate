@@ -228,7 +228,7 @@ export class App {
         id: 'custom-attr',
         type: 'text',
         placeholder: 'e.g. Radiology',
-        maxlength: '60',
+        maxlength: '48',
         spellcheck: 'false',
       },
     });
@@ -278,7 +278,7 @@ export class App {
       el('p', {
         class: 'panel-lede',
         text:
-          'The attribute universe is unbounded -- FAME hashes attribute names rather than enrolling them -- so any string works. Not every string, though: the transform reserves the colon, and a name the scheme cannot label a row with is refused by name.',
+          'FAME hashes attribute names instead of enrolling a fixed universe. This lab accepts names of 1–48 characters from [A-Za-z0-9 _.-+/]; the one-use transform reserves the colon, and every invalid name is refused explicitly.',
       }),
       el(
         'div',

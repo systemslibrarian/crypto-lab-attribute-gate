@@ -14,11 +14,13 @@
     "test:claims": "playwright test --project=claims",
     "test:e2e": "playwright test",
     "vectors:update": "UPDATE_VECTORS=1 vitest run src/fame/vectors.test.ts",
-    "test:mutations": "node scripts/mutations.mjs"
+    "test:mutations": "node scripts/mutations.mjs",
+    "test:challenge-mutations": "node scripts/challenge-mutations.mjs"
   },
   "dependencies": {
     "@noble/curves": "^2.5.0",
-    "@noble/hashes": "^2.0.1"
+    "@noble/hashes": "^2.0.1",
+    "crypto-lab-hidden-bit": "git+https://github.com/systemslibrarian/crypto-lab-hidden-bit.git#b70969fc88ded0ca8c983a9d1874f720072fbbd8"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

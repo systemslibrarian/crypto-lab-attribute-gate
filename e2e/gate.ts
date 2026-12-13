@@ -267,7 +267,7 @@ export async function boot(page: Page): Promise<void> {
   ).toHaveCount(0);
 
   // ── The arrival state ───────────────────────────────────────────────────
-  await expect(page.locator('section.panel')).toHaveCount(11);
+  await expect(page.locator('section.panel')).toHaveCount(12);
   await expect(page.locator('#preset')).toHaveValue('headline');
   await expect(page.locator('[data-host="formula"] code')).toHaveText(
     '((Doctor AND Cardiology) OR Emergency)',
