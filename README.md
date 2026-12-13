@@ -255,6 +255,8 @@ A green suite is not evidence until it has been watched failing. The nine mutati
 | The epoch gate changes from `business AND epoch` to `business OR epoch` | `epoch.test.ts` | 3 failures — Bob's old business key opens current data, owner rewrap no longer excludes it, and authority escrow mints only the business label |
 | The trusted-checkpoint comparison accepts every well-shaped checkpoint | `epoch.test.ts` | 2 failures under the runner — the stale source checkpoint and same-epoch pseudo-update are accepted, and the executed cost ledger records the unauthorized rewrap; the runner's owner is "refuses a stale source checkpoint and a same-epoch pseudo-update" |
 
+The Tier A Challenge has its own runner, `npm run test:challenge-mutations`. On 2026-12-13 it killed **10 of 10** source mutations covering both holders' issued attributes, the two-attribute target policy, both component selectors, use of the recovered FAME secret, the final authentication win check, and the returned value's Python type, width and byte domain. Every mutant built, changed the complete production artifact from baseline hash `f6e4ce2faa1831fd41e8229bb40893a61be19078e54c94a3f132c29e9a01c858`, failed exactly one named unit owner, restored the source byte-for-byte, returned to that hash and passed its owner again. Machine-generated details are committed in `challenge-mutation-evidence.json`.
+
 The first attempt at the first mutation is worth recording: replacing `gtDiv` with `gtMul` left `gtDiv` unused, `tsc` refused the build, and the suite would then have run against the previous bundle — a mutation that breaks the build proves nothing at all.
 
 ### The accessibility gate

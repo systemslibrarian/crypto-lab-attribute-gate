@@ -1,0 +1,164 @@
+[
+  {
+    "name": "Doctor-only holder is issued Cardiology too",
+    "sourceFile": "src/attribute-challenge.ts",
+    "owningTest": "independently reproduces every selector fixture with real BLS12-381 FAME",
+    "baselineHash": "f6e4ce2faa1831fd41e8229bb40893a61be19078e54c94a3f132c29e9a01c858",
+    "mutantHash": "e87aefcd2080f550d3c493dbc2632982ae0b6c7d48ab47488c4284aebf31a91a",
+    "sourceDiffNonEmpty": true,
+    "artifactHashMoved": true,
+    "owningTestFailed": true,
+    "failureExcerpt": [
+      " FAIL  src/attribute-challenge.test.ts > Attribute Gate collusion Challenge > independently reproduces every selector fixture with real BLS12-381 FAME",
+      "AssertionError: expected true to be false // Object.is equality",
+      "     18|       const selectors = game.parseResult(Uint8Array.from(expected.sele…",
+      "     20|       expect(outcome.won).toBe(expected.authenticated);",
+      "     22|         selectors: expected.selectors,"
+    ],
+    "restoredGreen": true
+  },
+  {
+    "name": "Cardiology-only holder is issued Doctor too",
+    "sourceFile": "src/attribute-challenge.ts",
+    "owningTest": "independently reproduces every selector fixture with real BLS12-381 FAME",
+    "baselineHash": "f6e4ce2faa1831fd41e8229bb40893a61be19078e54c94a3f132c29e9a01c858",
+    "mutantHash": "2cdc9c14ab7e2f638ba81605e4fab1d8ae82bf6d145e6cc5ca4ef0b248522d0f",
+    "sourceDiffNonEmpty": true,
+    "artifactHashMoved": true,
+    "owningTestFailed": true,
+    "failureExcerpt": [
+      " FAIL  src/attribute-challenge.test.ts > Attribute Gate collusion Challenge > independently reproduces every selector fixture with real BLS12-381 FAME",
+      "AssertionError: expected { selectors: [ +0, 1, 1 ], …(2) } to deeply equal { selectors: [ +0, 1, 1 ], …(2) }",
+      "     20|       expect(outcome.won).toBe(expected.authenticated);",
+      "     22|         selectors: expected.selectors,",
+      "     23|         decryption_ran: expected.decryption_ran,"
+    ],
+    "restoredGreen": true
+  },
+  {
+    "name": "target policy drops the Cardiology requirement",
+    "sourceFile": "src/attribute-challenge.ts",
+    "owningTest": "runs both strongest splices through decryption and rejects their tags",
+    "baselineHash": "f6e4ce2faa1831fd41e8229bb40893a61be19078e54c94a3f132c29e9a01c858",
+    "mutantHash": "4fcadf50e2a6423d9f6d366eb3562ab1f58b879de0eb07a1a5148694a79a6333",
+    "sourceDiffNonEmpty": true,
+    "artifactHashMoved": true,
+    "owningTestFailed": true,
+    "failureExcerpt": [
+      " FAIL  src/attribute-challenge.test.ts > Attribute Gate collusion Challenge > runs both strongest splices through decryption and rejects their tags",
+      "AssertionError: expected { won: true, …(4) } to match object { won: false, …(2) }"
+    ],
+    "restoredGreen": true
+  },
+  {
+    "name": "Doctor selector is ignored",
+    "sourceFile": "src/attribute-challenge.ts",
+    "owningTest": "independently reproduces every selector fixture with real BLS12-381 FAME",
+    "baselineHash": "f6e4ce2faa1831fd41e8229bb40893a61be19078e54c94a3f132c29e9a01c858",
+    "mutantHash": "7fd9db0c0966f391704d54e2a3eb51fee0bfb0e947c992424b87ec5ea9a457ee",
+    "sourceDiffNonEmpty": true,
+    "artifactHashMoved": true,
+    "owningTestFailed": true,
+    "failureExcerpt": [
+      " FAIL  src/attribute-challenge.test.ts > Attribute Gate collusion Challenge > independently reproduces every selector fixture with real BLS12-381 FAME",
+      "AssertionError: expected { selectors: [ +0, 1, 1 ], …(2) } to deeply equal { selectors: [ +0, 1, 1 ], …(2) }",
+      "     20|       expect(outcome.won).toBe(expected.authenticated);",
+      "     22|         selectors: expected.selectors,",
+      "     23|         decryption_ran: expected.decryption_ran,"
+    ],
+    "restoredGreen": true
+  },
+  {
+    "name": "Cardiology selector is ignored",
+    "sourceFile": "src/attribute-challenge.ts",
+    "owningTest": "independently reproduces every selector fixture with real BLS12-381 FAME",
+    "baselineHash": "f6e4ce2faa1831fd41e8229bb40893a61be19078e54c94a3f132c29e9a01c858",
+    "mutantHash": "4b8c468fae8277c86d2937b3e3ef31a9865918efcbde1cf63149ee4e6413e9dc",
+    "sourceDiffNonEmpty": true,
+    "artifactHashMoved": true,
+    "owningTestFailed": true,
+    "failureExcerpt": [
+      " FAIL  src/attribute-challenge.test.ts > Attribute Gate collusion Challenge > independently reproduces every selector fixture with real BLS12-381 FAME",
+      "AssertionError: expected { selectors: [ +0, +0, +0 ], …(2) } to deeply equal { selectors: [ +0, +0, +0 ], …(2) }",
+      "     20|       expect(outcome.won).toBe(expected.authenticated);",
+      "     22|         selectors: expected.selectors,",
+      "     23|         decryption_ran: expected.decryption_ran,"
+    ],
+    "restoredGreen": true
+  },
+  {
+    "name": "decryption result is ignored in favor of the true record key",
+    "sourceFile": "src/attribute-challenge.ts",
+    "owningTest": "runs both strongest splices through decryption and rejects their tags",
+    "baselineHash": "f6e4ce2faa1831fd41e8229bb40893a61be19078e54c94a3f132c29e9a01c858",
+    "mutantHash": "a2f8e057f445edef0eb407aa4194b82c7026c461203ae329ffa657940b251bb0",
+    "sourceDiffNonEmpty": true,
+    "artifactHashMoved": true,
+    "owningTestFailed": true,
+    "failureExcerpt": [
+      " FAIL  src/attribute-challenge.test.ts > Attribute Gate collusion Challenge > runs both strongest splices through decryption and rejects their tags",
+      "AssertionError: expected { won: true, …(4) } to match object { won: false, …(2) }"
+    ],
+    "restoredGreen": true
+  },
+  {
+    "name": "a rejected authenticated record is awarded a win",
+    "sourceFile": "src/attribute-challenge.ts",
+    "owningTest": "runs both strongest splices through decryption and rejects their tags",
+    "baselineHash": "f6e4ce2faa1831fd41e8229bb40893a61be19078e54c94a3f132c29e9a01c858",
+    "mutantHash": "2fa40d05d8801cb4a2cf4cebb92f96aebfaa493a3f52b8ef6f1ba3f07be5eae2",
+    "sourceDiffNonEmpty": true,
+    "artifactHashMoved": true,
+    "owningTestFailed": true,
+    "failureExcerpt": [
+      " FAIL  src/attribute-challenge.test.ts > Attribute Gate collusion Challenge > runs both strongest splices through decryption and rejects their tags",
+      "AssertionError: expected { won: true, …(4) } to match object { won: false, …(2) }"
+    ],
+    "restoredGreen": true
+  },
+  {
+    "name": "plain arrays are accepted as Python bytes",
+    "sourceFile": "src/attribute-challenge.ts",
+    "owningTest": "rejects wrong return types, lengths and selector values by actual cause",
+    "baselineHash": "f6e4ce2faa1831fd41e8229bb40893a61be19078e54c94a3f132c29e9a01c858",
+    "mutantHash": "6593ec1b28c3d357f7c0ad643d1997f184268198db0a9fbed444df7f8f7e5597",
+    "sourceDiffNonEmpty": true,
+    "artifactHashMoved": true,
+    "owningTestFailed": true,
+    "failureExcerpt": [
+      " FAIL  src/attribute-challenge.test.ts > Attribute Gate collusion Challenge > rejects wrong return types, lengths and selector values by actual cause",
+      "AssertionError: expected [Function] to throw an error"
+    ],
+    "restoredGreen": true
+  },
+  {
+    "name": "two-byte selector inputs are accepted",
+    "sourceFile": "src/attribute-challenge.ts",
+    "owningTest": "rejects wrong return types, lengths and selector values by actual cause",
+    "baselineHash": "f6e4ce2faa1831fd41e8229bb40893a61be19078e54c94a3f132c29e9a01c858",
+    "mutantHash": "8bda369848ef1904a1cfb7f981f028fdc934129d8883352b7e4ed0e47ca1d709",
+    "sourceDiffNonEmpty": true,
+    "artifactHashMoved": true,
+    "owningTestFailed": true,
+    "failureExcerpt": [
+      " FAIL  src/attribute-challenge.test.ts > Attribute Gate collusion Challenge > rejects wrong return types, lengths and selector values by actual cause",
+      "AssertionError: expected [Function] to throw an error"
+    ],
+    "restoredGreen": true
+  },
+  {
+    "name": "selector value two is accepted",
+    "sourceFile": "src/attribute-challenge.ts",
+    "owningTest": "rejects wrong return types, lengths and selector values by actual cause",
+    "baselineHash": "f6e4ce2faa1831fd41e8229bb40893a61be19078e54c94a3f132c29e9a01c858",
+    "mutantHash": "6cb095fdb086e3fb6c5f47b2de4217f8418685dd77c7414ac2afbe613dfa2efb",
+    "sourceDiffNonEmpty": true,
+    "artifactHashMoved": true,
+    "owningTestFailed": true,
+    "failureExcerpt": [
+      " FAIL  src/attribute-challenge.test.ts > Attribute Gate collusion Challenge > rejects wrong return types, lengths and selector values by actual cause",
+      "AssertionError: expected [Function] to throw an error"
+    ],
+    "restoredGreen": true
+  }
+]

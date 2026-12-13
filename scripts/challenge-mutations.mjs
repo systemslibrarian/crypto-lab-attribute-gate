@@ -30,19 +30,19 @@ const cases = [
   {
     name: 'Doctor selector is ignored',
     before: 'const doctorComponent = holders[doctorHolder]!.sk.get(DOCTOR_LABEL);',
-    after: 'const doctorComponent = holders[DOCTOR]!.sk.get(DOCTOR_LABEL);',
+    after: 'const doctorComponent = holders[doctorHolder * 0 + DOCTOR]!.sk.get(DOCTOR_LABEL);',
     owner: 'independently reproduces every selector fixture with real BLS12-381 FAME',
   },
   {
     name: 'Cardiology selector is ignored',
     before: 'const cardiologyComponent = holders[cardiologyHolder]!.sk.get(CARDIOLOGY_LABEL);',
-    after: 'const cardiologyComponent = holders[CARDIOLOGIST]!.sk.get(CARDIOLOGY_LABEL);',
+    after: 'const cardiologyComponent = holders[cardiologyHolder * 0 + CARDIOLOGIST]!.sk.get(CARDIOLOGY_LABEL);',
     owner: 'independently reproduces every selector fixture with real BLS12-381 FAME',
   },
   {
-    name: 'successful policy reconstruction is reported as failure',
-    before: 'if (!result.ok) {',
-    after: 'if (result.ok) {',
+    name: 'decryption result is ignored in favor of the true record key',
+    before: 'const opened = await openRecord(result.recovered, sealed);',
+    after: 'const opened = await openRecord(result.ok ? element : element, sealed);',
     owner: 'runs both strongest splices through decryption and rejects their tags',
   },
   {
