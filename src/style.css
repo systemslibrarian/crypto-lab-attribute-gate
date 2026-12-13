@@ -68,6 +68,11 @@ body {
   box-sizing: border-box;
 }
 
+li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 #app {
   max-width: 74rem;
   margin: 0 auto;
