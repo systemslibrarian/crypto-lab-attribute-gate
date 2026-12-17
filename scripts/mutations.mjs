@@ -15,8 +15,8 @@
 //   5. the source is restored byte for byte, the bundle hash returns to the
 //      baseline, and the owning test is green again.
 //
-// Eight recipes are owned by Vitest tests and one by the Playwright
-// accessibility gate, which runs against a fresh production build served by
+// Fourteen recipes are owned by Vitest tests (six of them added with Exhibits
+// 12-14) and one by the Playwright accessibility gate, which runs against a fresh production build served by
 // `vite preview` (CI=1 makes the Playwright config rebuild and refuse to reuse
 // a running server).
 //
@@ -95,6 +95,50 @@ const mutations = [
       '    checkpoint.revision === header.revision &&\n    bytesEqual(checkpoint.headerDigest, computeAccessHeaderDigest(header))',
     replacement: '    checkpoint.revision >= 1 &&\n    isBytes(checkpoint.headerDigest)',
     ...unit('src/revocation/epoch.test.ts', 'refuses a stale source checkpoint and a same-epoch pseudo-update'),
+  },
+  // ── Exhibits 12-14 (the extension). Each breaks the mechanism behind a
+  // rendered verdict, never the flag that displays it.
+  {
+    name: 'KP-FAME decryption uses gamma_i + 1 instead of the reconstruction coefficients',
+    file: 'src/kpfame/kpfame.ts',
+    anchor: 'g1Pow(ct.ct.get(labelOf.get(i)!)![l - 1], rec.coefficients.get(i)!)',
+    replacement: 'g1Pow(ct.ct.get(labelOf.get(i)!)![l - 1], addMod(rec.coefficients.get(i)!, 1n))',
+    ...unit('src/kpfame/kpfame.test.ts', '2-of-(A, B, C) on {A, C}: opens, and ABAC and CP-FAME agree'),
+  },
+  {
+    name: 'GPSW KeyGen gives every user the same polynomials (the per-user randomness is gone)',
+    file: 'src/gpsw/gpsw.ts',
+    anchor: '    ...Array.from({ length: k - 1 }, (_, m) => rng.scalar(`gpsw:key:${nonce}:${path}:c${m + 1}`)),',
+    replacement: '    ...Array.from({ length: k - 1 }, (_, m) => (rng.scalar(`gpsw:key:${nonce}:${path}:c${m + 1}`), BigInt(m + 7))),',
+    ...unit('src/gpsw/gpsw.test.ts', 'the real scheme: the same pooling fails, because the shares lie on different polynomials'),
+  },
+  {
+    name: 'the Fuzzy/GPSW gate test moves from at least k to more than k satisfied inputs',
+    file: 'src/gpsw/gpsw.ts',
+    anchor: '    if (ok.length < n.k) {',
+    replacement: '    if (ok.length <= n.k) {',
+    ...unit('src/gpsw/gpsw.test.ts', 'invariant 6: overlap = d decrypts, d - 1 fails closed'),
+  },
+  {
+    name: 'GPSW shares a child at index(x) + 1 instead of index(x)',
+    file: 'src/gpsw/gpsw.ts',
+    anchor: 'evalPoly(coeffs, BigInt(idx[i]!))',
+    replacement: 'evalPoly(coeffs, BigInt(idx[i]! + 1))',
+    ...unit('src/gpsw/gpsw.test.ts', 'Night OR (Doctor AND 2-of-(Cardio, ER, F1)) on {Doctor, ER, F1}: opens'),
+  },
+  {
+    name: 'KP-FAME Encrypt drops every second indexed copy\'s triple',
+    file: 'src/kpfame/kpfame.ts',
+    anchor: '  for (const y of unique) {',
+    replacement: "  for (const y of unique.filter((label) => !label.endsWith(':2'))) {",
+    ...unit('src/kpfame/kpfame.test.ts', 'a key policy naming Doctor 2 time(s): the record labelled Doctor carries exactly 2 Doctor triples'),
+  },
+  {
+    name: 'the modeled ABAC decision permits any gate with one true input',
+    file: 'src/abac/pdp.ts',
+    anchor: '    const ok = count >= n.threshold;',
+    replacement: '    const ok = count > 0;',
+    ...unit('src/kpfame/kpfame.test.ts', '2-of-(A, B, C) on {B}: stays closed, and ABAC and CP-FAME agree'),
   },
 ];
 

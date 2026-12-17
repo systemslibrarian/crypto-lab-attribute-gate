@@ -72,6 +72,18 @@ jobs:
       - name: Build (typecheck gates the build)
         run: npm run build
 
+      # The independent exponent-level model (python/kp_gpsw_model.py) checks
+      # the KP-FAME and GPSW vectors by a second route, and the student kit's
+      # tests ride along. Pinned vectors that only the browser code has ever
+      # produced would prove nothing, so this gates the deploy too.
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Python model and kit tests
+        run: |
+          python3 -m pip install -r python/requirements.txt
+          cd python && python3 -m unittest discover -s tests -v
+
       # NEVER `--with-deps`. That apt step wedged 547 CI runs across this fleet.
       - name: Install Playwright browser
         run: npx playwright install chromium
@@ -83,8 +95,9 @@ jobs:
         run: npm run test:claims
 
       # Clean-baseline mutation gate. The nine mutations the README has documented
-      # by hand, replayed by scripts/mutations.mjs: each is owned by ONE named test
-      # (eight Vitest, one Playwright a11y scan), must change the production
+      # by hand plus six for Exhibits 12-14, replayed by scripts/mutations.mjs:
+      # each is owned by ONE named test (fourteen Vitest, one Playwright a11y
+      # scan), must change the production
       # bundle, and must turn its owner red on a test failure -- timeouts, crashes
       # and a preview server that failed to start are refused rather than counted.
       - name: Mutation gate (clean baseline, named owning tests)

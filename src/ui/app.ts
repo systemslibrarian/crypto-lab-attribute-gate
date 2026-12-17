@@ -71,6 +71,9 @@ import {
   type Stage,
 } from './views';
 import { createFabesaLesson } from './fabesa';
+import { createKpLesson } from './kp';
+import { createOriginsLesson } from './origins';
+import { createStandardsLesson } from './standards';
 import { createEpochRevocationLesson } from './revocation';
 import { createRw15Lesson } from './rw15';
 
@@ -117,6 +120,13 @@ export class App {
     this.root.appendChild(fabesa.element);
     this.root.appendChild(rw15.element);
     this.root.appendChild(epochRevocation.element);
+    // Exhibits 12-14: the extension lessons. Each computes only when asked.
+    const kp = createKpLesson();
+    const origins = createOriginsLesson();
+    const standards = createStandardsLesson();
+    this.root.appendChild(kp.element);
+    this.root.appendChild(origins.element);
+    this.root.appendChild(standards.element);
     // Keep the pairing-backed lessons sequential while their shared pairing
     // counter is instrumented. data-app-ready is set only after every initial
     // state is real and learner-visible.
@@ -124,6 +134,9 @@ export class App {
     await fabesa.initialize();
     await rw15.initialize();
     await epochRevocation.initialize();
+    await kp.initialize();
+    await origins.initialize();
+    await standards.initialize();
   }
 
   private host(name: string, cls = ''): HTMLElement {
@@ -179,7 +192,7 @@ export class App {
         {},
         'The first eight exhibits use ',
         el('strong', { text: 'FAME' }),
-        ' (Agrawal and Chase, ACM CCS 2017), running over BLS12-381 pairings in your browser. Exhibit 9 separately uses FABESA CP-A2BE (Meng et al., ACM CCS 2024) to hide attribute values while keeping names, structure, dimensions and lengths public. Exhibit 10 uses Rouselakis-Waters 2015 to combine independently issued attributes only when they share one canonical GID. Exhibit 11 is a bounded FAME epoch-gating and owner-assisted DEK-rewrap adaptation—not RW15 and not a revocable-ABE theorem. Every scoping panel says exactly what its lesson does and does not establish.',
+        ' (Agrawal and Chase, ACM CCS 2017), running over BLS12-381 pairings in your browser. Exhibit 9 separately uses FABESA CP-A2BE (Meng et al., ACM CCS 2024) to hide attribute values while keeping names, structure, dimensions and lengths public. Exhibit 10 uses Rouselakis-Waters 2015 to combine independently issued attributes only when they share one canonical GID. Exhibit 11 is a bounded FAME epoch-gating and owner-assisted DEK-rewrap adaptation—not RW15 and not a revocable-ABE theorem. Exhibits 12–14 put the policy in the key (FAME’s own key-policy scheme), trace ABE back to Fuzzy IBE and GPSW’s access trees, and set it beside server-side ABAC and the ETSI ABE standard. Every scoping panel says exactly what its lesson does and does not establish.',
       ),
     );
   }

@@ -6,7 +6,9 @@ import {
 } from 'crypto-lab-hidden-bit/experiments';
 
 /** Relevant sections were read from the catalog copies before these notes were
- * written. DOI metadata was verified with Crossref on 13 December 2026. */
+ * written. DOI metadata was verified with Crossref on 13 December 2026 for the
+ * first five entries and on 17 December 2026 for the extension's entries; the
+ * two ETSI standards have no DOI and link to ETSI's own delivery directory. */
 export const READING_DATA = {
   papers: {
     fame: {
@@ -44,6 +46,41 @@ export const READING_DATA = {
       library: 'CL19554',
       checkedUtc: '2026-12-13',
     },
+    sw05: {
+      doi: '10.1007/11426639_27',
+      cite: 'Amit Sahai and Brent Waters, “Fuzzy Identity-Based Encryption,” Advances in Cryptology – EUROCRYPT 2005, Lecture Notes in Computer Science, 2005, pp. 457–473 (the catalog copy is the earlier IACR ePrint version, report 2004/086)',
+      short: 'Sahai and Waters (2005)',
+      library: 'CL433',
+      checkedUtc: '2026-12-17',
+    },
+    gpsw: {
+      doi: '10.1145/1180405.1180418',
+      cite: 'Vipul Goyal, Omkant Pandey, Amit Sahai and Brent Waters, “Attribute-Based Encryption for Fine-Grained Access Control of Encrypted Data,” Proceedings of the 13th ACM Conference on Computer and Communications Security, 2006, pp. 89–98',
+      short: 'Goyal, Pandey, Sahai and Waters (2006)',
+      library: 'CL305',
+      checkedUtc: '2026-12-17',
+    },
+    etsi532: {
+      url: 'https://www.etsi.org/deliver/etsi_ts/103500_103599/103532/01.02.01_60/ts_103532v010201p.pdf',
+      cite: 'ETSI, “CYBER; Attribute Based Encryption for Attribute Based Access Control,” Technical Specification ETSI TS 103 532 V1.2.1, May 2021',
+      short: 'ETSI TS 103 532 (2021)',
+      library: 'ETSI-TS-103532',
+      checkedUtc: '2026-12-17',
+    },
+    etsi458: {
+      url: 'https://www.etsi.org/deliver/etsi_ts/103400_103499/103458/01.01.01_60/ts_103458v010101p.pdf',
+      cite: 'ETSI, “CYBER; Application of Attribute Based Encryption (ABE) for PII and personal data protection on IoT devices, WLAN, cloud and mobile services – High level requirements,” Technical Specification ETSI TS 103 458 V1.1.1, June 2018',
+      short: 'ETSI TS 103 458 (2018)',
+      library: 'ETSI-TS-103458',
+      checkedUtc: '2026-12-17',
+    },
+    nist162: {
+      doi: '10.6028/NIST.SP.800-162',
+      cite: 'Vincent C. Hu, David Ferraiolo, Rick Kuhn, Adam Schnitzer, Kenneth Sandlin, Robert Miller and Karen Scarfone, “Guide to Attribute Based Access Control (ABAC) Definition and Considerations,” NIST Special Publication 800-162, National Institute of Standards and Technology, January 2014 (includes updates as of August 2019)',
+      short: 'Hu et al. (2014)',
+      library: 'NIST-SP-800-162',
+      checkedUtc: '2026-12-17',
+    },
   },
   exhibits: {
     builder: [
@@ -63,6 +100,20 @@ export const READING_DATA = {
     'epoch-revocation': [
       { paper: 'sue', why: 'The public ciphertext-update mechanism shows what the owner-assisted rewrap adaptation does not implement or prove.' },
     ],
+    'kp-fame': [
+      { paper: 'fame', why: 'Appendix B gives the key-policy KeyGen, Encrypt and Decrypt this lesson runs from the same Setup as the ciphertext-policy scheme; check where each group element lands and how the one-use restriction moves to the ciphertext.' },
+      { paper: 'gpsw', why: 'The introduction’s two-analyst example and the audit-log application near the end are the scenario retold here; the key-policy idea itself is the paper’s contribution.' },
+    ],
+    origins: [
+      { paper: 'sw05', why: 'Section 3 sets aside issuing one key per attribute because colluders can pool keys; Section 4 then gives each user a fresh random polynomial behind a single threshold gate. The strawman is the Section 3 design.' },
+      { paper: 'gpsw', why: 'The Section 4 construction chooses one polynomial per tree node from the root down and decrypts from the leaves up by Lagrange interpolation; compare it with the tree exhibit’s gate table.' },
+      { paper: 'fame', why: 'Appendix F benchmarks GPSW in asymmetric groups, which is the placement this exhibit uses; the paper’s own proofs remain in symmetric groups.' },
+    ],
+    standards: [
+      { paper: 'etsi532', why: 'Clause 4 specifies the four attribute-based KEMs and the hybrid and CCA wrappers; clauses 5 and 6 cover trust models and key distribution. The clause map on the page says which parts this lab implements.' },
+      { paper: 'etsi458', why: 'Clauses 4 to 7 list high-level requirements for mobile, federated wireless, IoT and cloud use; the IoT clause is where data bundled with its own access policy is motivated.' },
+      { paper: 'nist162', why: 'Defines the decision point and enforcement point that the modeled ABAC column stands in for; ABE replaces neither the definition nor its policy language.' },
+    ],
     challenge: [
       { paper: 'fame', why: 'The construction figure identifies the global and per-attribute pieces the three selector bytes splice in the measured game.' },
       { paper: 'bsw', why: 'The original collusion-resistance motivation explains why combining individually insufficient keys is the relevant attack objective.' },
@@ -74,6 +125,9 @@ export const READING_DATA = {
     fabesa: 'Exhibit 9 — FABESA',
     rw15: 'Exhibit 10 — RW15',
     'epoch-revocation': 'Exhibit 11 — update boundary',
+    'kp-fame': 'Exhibit 12 — key policy',
+    origins: 'Exhibit 13 — Fuzzy IBE and GPSW',
+    standards: 'Exhibit 14 — ABAC and ETSI',
     challenge: 'Challenge',
   },
 } as const satisfies ReadingData;

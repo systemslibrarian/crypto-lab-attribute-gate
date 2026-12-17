@@ -13,7 +13,7 @@
     "test:a11y": "playwright test --project=a11y",
     "test:claims": "playwright test --project=claims",
     "test:e2e": "playwright test",
-    "vectors:update": "UPDATE_VECTORS=1 vitest run src/fame/vectors.test.ts",
+    "vectors:update": "UPDATE_VECTORS=1 vitest run src/fame/vectors.test.ts src/extension-vectors.test.ts",
     "test:mutations": "node scripts/mutations.mjs",
     "test:challenge-mutations": "node scripts/challenge-mutations.mjs"
   },

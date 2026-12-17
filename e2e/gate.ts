@@ -39,11 +39,12 @@ export const REFLOW = { width: 280, height: 800 };
  *
  *  2. NOTHING IS REVEALED FROM SCRIPT. The old drive stripped every `[hidden]`
  *     and set every `<details>.open` by JS before its only scan. This page has
- *     eleven `<details class="disclose">` blocks -- the KEM boundary, the
+ *     thirteen `<details class="disclose">` blocks -- the KEM boundary, the
  *     BSW07-versus-FAME argument, the paper's one-use wording, the matrix
  *     construction, what a key is, the residual derivation, what real
  *     revocation would cost, FABESA's encryptor-only ground truth, RW15's
- *     repeated rows and proof scope, and the epoch-adaptation boundary -- and
+ *     repeated rows and proof scope, the epoch-adaptation boundary, and the
+ *     key-policy and origins scopes -- and
  *     every one of them SHIPS SHUT. The arrival state is scanned first, and
  *     each disclosure is then opened by clicking its `<summary>`, which is
  *     the route a reader has.
@@ -267,7 +268,7 @@ export async function boot(page: Page): Promise<void> {
   ).toHaveCount(0);
 
   // ── The arrival state ───────────────────────────────────────────────────
-  await expect(page.locator('section.panel')).toHaveCount(12);
+  await expect(page.locator('section.panel')).toHaveCount(15);
   await expect(page.locator('#preset')).toHaveValue('headline');
   await expect(page.locator('[data-host="formula"] code')).toHaveText(
     '((Doctor AND Cardiology) OR Emergency)',
@@ -315,7 +316,16 @@ export async function boot(page: Page): Promise<void> {
   await expect(page.locator('[data-host="epoch-revocation-result"]')).toBeEmpty();
 
   // ── Every disclosure ships shut ─────────────────────────────────────────
-  await expect(page.locator('details.disclose')).toHaveCount(11);
+  // Exhibits 12-14 compute only when asked: nothing is shown on arrival, and
+  // the deliberately broken strawman is never a default.
+  await expect(page.locator('#kp-fame')).toHaveAttribute('data-kp-ready', 'true');
+  await expect(page.locator('#origins')).toHaveAttribute('data-origins-ready', 'true');
+  await expect(page.locator('#standards')).toHaveAttribute('data-standards-ready', 'true');
+  for (const host of ['kp-grid', 'kp-splice', 'kp-oneuse', 'kp-authority', 'origins-strawman', 'origins-real', 'origins-fuzzy', 'origins-tree', 'origins-universe', 'abac']) {
+    await expect(page.locator(`[data-host="${host}"]`)).toBeEmpty();
+  }
+
+  await expect(page.locator('details.disclose')).toHaveCount(13);
   await expect(page.locator('details.disclose[open]')).toHaveCount(0);
 
   await settle(page);
@@ -519,7 +529,7 @@ async function soft(fn: () => Promise<void>): Promise<void> {
  * text node. This page has two generated marks that matter -- the
  * `.select-wrap::after` chevron on every styled `<select>`, which is the ONLY
  * affordance saying a select is a select once `appearance: none` removes the
- * native one, and the `.disclose-summary::before` triangle on all eleven
+ * native one, and the `.disclose-summary::before` triangle on all thirteen
  * disclosures.
  *
  * IT IS CALLED FROM `scan()`, deliberately. Fleet-wide this oracle had been
@@ -685,7 +695,7 @@ async function waitSealed(page: Page): Promise<void> {
  * Shaping this drive:
  *
  *  - THE ARRIVAL STATE IS SCANNED FIRST, as a reader gets it: headline policy,
- *    record already sealed, nothing attempted, all eleven disclosures shut.
+ *    record already sealed, nothing attempted, all thirteen disclosures shut.
  *
  *  - EVERY VERDICT TONE IS REACHED. The page has three -- opened (pass),
  *    denied (fail) and blocked (warn) -- plus MALFORMED_POLICY, and each one
@@ -736,13 +746,13 @@ export async function driveAllStates(page: Page, prefix: string): Promise<void> 
   // ── Every disclosure, opened through its summary ────────────────────────
   const summaries = page.locator('details.disclose > summary');
   const count = await summaries.count();
-  expect(count, 'eleven disclosures ship on this page').toBe(11);
+  expect(count, 'thirteen disclosures ship on this page').toBe(13);
   for (let i = 0; i < count; i++) {
     await summaries.nth(i).click();
     await expect(page.locator('details.disclose[open]')).toHaveCount(i + 1);
   }
   await scanAt(
-    'all eleven disclosures open — formulas, proof scopes, repeated rows, epoch limits and FABESA ground truth',
+    'all thirteen disclosures open — formulas, proof scopes, repeated rows, epoch limits, FABESA ground truth and the extension scopes',
   );
   for (let i = 0; i < count; i++) await summaries.nth(i).click();
   await expect(page.locator('details.disclose[open]')).toHaveCount(0);
@@ -959,6 +969,46 @@ export async function driveAllStates(page: Page, prefix: string): Promise<void> 
   );
   await expect(epochResults.locator('[data-revocation-case="cost-ledger"]')).toBeVisible();
   await scanAt('epoch adaptation — current, retained, rollback, rewrap, escrow and cost results');
+
+  // ── Exhibit 12: key-policy FAME ─────────────────────────────────────────
+  await page.locator('#kp-grid-run').click();
+  await expect(page.locator('[data-host="kp-grid"] [data-opened]')).toHaveCount(12, { timeout: 180_000 });
+  await page.locator('#kp-splice-run').click();
+  await expect(page.locator('[data-verdict="kp-splice"]')).toBeVisible({ timeout: 180_000 });
+  await page.locator('#kp-oneuse-run').click();
+  await expect(page.locator('[data-field="kp-ct-doctor-3"]')).toBeVisible({ timeout: 180_000 });
+  await page.locator('#kp-authority-run').click();
+  await expect(page.locator('[data-verdict="kp-authority-reads"]')).toBeVisible({ timeout: 120_000 });
+  await scanAt('KP-FAME — audit grid, blocked splice with both leftover routes, one-use meter, authority read');
+  await page.locator('#kp-record').selectOption('y');
+  await expect(page.locator('[data-host="kp-splice"] [data-retired="true"]')).toBeVisible();
+  await scanAt('KP-FAME — a splice result retired by changing the record');
+
+  // ── Exhibit 13: Fuzzy IBE and GPSW, including the ALARM and refusals ────
+  await page.locator('#origins-strawman-run').click();
+  await expect(page.locator('[data-strawman-opened="true"]')).toBeVisible({ timeout: 180_000 });
+  await page.locator('#origins-real-run').click();
+  await expect(page.locator('[data-verdict="real-pool"]')).toBeVisible({ timeout: 180_000 });
+  await page.locator('#fz-d').selectOption('3');
+  await page.locator('#origins-fuzzy-run').click();
+  await expect(page.locator('[data-verdict="fuzzy-subsets"]')).toBeVisible({ timeout: 180_000 });
+  await page.locator('#origins-tree-run').click();
+  await expect(page.locator('[data-verdict="tree"]')).toBeVisible({ timeout: 180_000 });
+  await page.locator('#origins-universe-run').click();
+  await expect(page.locator('[data-field="gpsw-pk-32"]')).toBeVisible({ timeout: 120_000 });
+  await scanAt('origins — strawman ALARM, blocked real pooling, fuzzy open with two subsets, tree open, universe counts');
+  await page.locator('#fz-d').selectOption('5');
+  await page.locator('#origins-fuzzy-run').click();
+  await expect(page.locator('[data-verdict="fuzzy"]')).toContainText('Refused', { timeout: 180_000 });
+  await page.locator('#tr-tree').selectOption('bad-index');
+  await page.locator('#origins-tree-run').click();
+  await expect(page.locator('[data-host="origins-tree"] [data-code="INDEX_REPEATED"]')).toBeVisible();
+  await scanAt('origins — fuzzy refused below d, malformed tree refused by name');
+
+  // ── Exhibit 14: ABAC beside ABE, and the ETSI map ───────────────────────
+  await page.locator('#abac-run').click();
+  await expect(page.locator('[data-verdict="abac-agrees"]')).toBeVisible({ timeout: 180_000 });
+  await scanAt('ABAC and ABE — agreement table, measured differences, ETSI clause map');
 
   // ── Hover, which persists after a click ─────────────────────────────────
   await page.getByRole('button', { name: 'Seal the record under this policy' }).hover();

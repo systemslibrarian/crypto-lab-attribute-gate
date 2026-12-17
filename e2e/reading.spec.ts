@@ -6,6 +6,11 @@ const links = [
   ['doi:10.1007/978-3-662-47854-7_19', 'https://doi.org/10.1007/978-3-662-47854-7_19'],
   ['doi:10.1016/j.tcs.2016.12.027', 'https://doi.org/10.1016/j.tcs.2016.12.027'],
   ['doi:10.1109/SP.2007.11', 'https://doi.org/10.1109/SP.2007.11'],
+  ['doi:10.1007/11426639_27', 'https://doi.org/10.1007/11426639_27'],
+  ['doi:10.1145/1180405.1180418', 'https://doi.org/10.1145/1180405.1180418'],
+  ['Official source (no DOI)', 'https://www.etsi.org/deliver/etsi_ts/103500_103599/103532/01.02.01_60/ts_103532v010201p.pdf'],
+  ['Official source (no DOI)', 'https://www.etsi.org/deliver/etsi_ts/103400_103499/103458/01.01.01_60/ts_103458v010101p.pdf'],
+  ['doi:10.6028/NIST.SP.800-162', 'https://doi.org/10.6028/NIST.SP.800-162'],
 ] as const;
 
 test('Further reading is visible outside main in pinned order on initial load and with Challenge selected', async ({ page }) => {

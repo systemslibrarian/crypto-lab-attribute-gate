@@ -1176,3 +1176,228 @@ test.describe('structural honesty', () => {
     await expect(page.locator('#builder')).toContainText('Type-3');
   });
 });
+
+/*
+ * Exhibits 12-14 (the extension). Every expectation below is written from the
+ * policy semantics or the papers, not from an earlier run of this page:
+ * the audit-log grid is filled in by hand from the analysts' policies, the
+ * one-use counts from the definition of indexed copies, the public-key counts
+ * from GPSW's setup (one T_i per universe attribute plus Y).
+ */
+test.describe('key-policy FAME (Exhibit 12)', () => {
+  test('the audit-log grid matches a table written by hand from each analyst policy', async ({ page }) => {
+    test.setTimeout(240_000);
+    await boot(page);
+    await expect(page.locator('#kp-fame')).toHaveAttribute('data-kp-ready', 'true');
+    await page.locator('#kp-grid-run').click();
+    const cells = page.locator('[data-host="kp-grid"] [data-opened]');
+    await expect(cells).toHaveCount(12, { timeout: 180_000 });
+    // Rows are entries 1-4, columns Ana (Login AND Week-49), Ben (User-Okafor),
+    // Cy (2 of Week-49, Kind-Export, User-Lindqvist).
+    const expected = [
+      [true, true, false],
+      [false, false, true],
+      [false, true, false],
+      [false, false, false],
+    ].flat();
+    expect(await cells.evaluateAll((els) => els.map((e) => e.getAttribute('data-opened') === 'true'))).toEqual(expected);
+    const opened = expected.filter(Boolean).length;
+    await expect(page.locator('[data-verdict="kp-grid"]')).toContainText(`${opened} of 12 cells opened`);
+    // One authority, both modes, in this tab.
+    await expect(page.locator('[data-field="cp-own"]')).toHaveText('yes');
+    await expect(page.locator('[data-field="kp-own"]')).toHaveText('yes');
+    await expect(page.locator('[data-field="same-authority"]')).toContainText('one setup()');
+  });
+
+  test('KP collusion: each key is refused by name, the splice passes the policy and fails the tag, and the leftover is recomputed', async ({ page }) => {
+    test.setTimeout(240_000);
+    await boot(page);
+    await page.locator('#kp-splice-run').click();
+    const host = page.locator('[data-host="kp-splice"]');
+    await expect(host.locator('[data-verdict="kp-splice"]')).toBeVisible({ timeout: 180_000 });
+    await expect(host.locator('[data-verdict="kp-alice"]')).toHaveText(/refused/);
+    await expect(host.locator('[data-verdict="kp-bob"]')).toHaveText(/refused/);
+    await expect(host).toContainText('ATTR_MISSING');
+    await expect(host.locator('[data-verdict="kp-splice-policy"]')).toContainText('satisfies X AND Z');
+    await expect(host.locator('[data-verdict="kp-splice"]')).toContainText('COLLUSION_BLOCKED');
+    // The headline, recomputed: the two routes print the same GT prefix.
+    const residual = (await host.locator('[data-field="residual"]').textContent())!.trim();
+    const predicted = (await host.locator('[data-field="predicted"]').textContent())!.trim();
+    expect(residual.length).toBeGreaterThan(10);
+    expect(residual).toBe(predicted);
+    await expect(host.locator('[data-verdict="kp-residual-matches"]')).toContainText('equal');
+
+    // Retirement, then the no-op guard.
+    await page.locator('#kp-record').selectOption('y');
+    await expect(host.locator('[data-retired="true"]')).toContainText('The record changed');
+    await page.locator('#kp-splice-run').click();
+    await expect(host.locator('[data-verdict="kp-alice"]')).toHaveText(/refused/, { timeout: 180_000 });
+    await expect(host).toContainText('GPSW');
+    await expect(host.locator('[data-verdict="kp-splice"]')).toHaveCount(0);
+    await page.locator('#kp-record').selectOption('y');
+    await expect(host.locator('[data-retired]')).toHaveCount(0);
+    await expect(host.locator('[data-verdict="kp-bob"]')).toHaveText(/refused/);
+  });
+
+  test('the one-use cost moves to the ciphertext: k Doctor triples there, k components in a CP key', async ({ page }) => {
+    test.setTimeout(240_000);
+    await boot(page);
+    await page.locator('#kp-oneuse-run').click();
+    for (const k of [1, 2, 3]) {
+      await expect(page.locator(`[data-field="kp-ct-doctor-${k}"]`)).toHaveText(String(k), { timeout: 180_000 });
+      await expect(page.locator(`[data-field="cp-key-doctor-${k}"]`)).toHaveText(String(k));
+    }
+  });
+
+  test('negative claims: the authority still reads, and the page claims no CCA, no revocation and no proof', async ({ page }) => {
+    test.setTimeout(240_000);
+    await boot(page);
+    await page.locator('#kp-authority-run').click();
+    await expect(page.locator('[data-verdict="kp-authority-reads"]')).toContainText('minted a key on the spot and read the entry', { timeout: 120_000 });
+    const scope = page.locator('#kp-fame details.disclose');
+    await scope.locator('summary').click();
+    await expect(scope).toContainText('No CCA claim');
+    await expect(scope).toContainText('does not revoke anything');
+    await expect(scope).toContainText('The authority can still read everything');
+    await expect(scope).toContainText('the paper does not give that proof');
+  });
+});
+
+test.describe('Fuzzy IBE and GPSW (Exhibit 13)', () => {
+  test('the key-per-attribute strawman opens under pooling and reads ALARM; the real scheme does not', async ({ page }) => {
+    test.setTimeout(240_000);
+    await boot(page);
+    await expect(page.locator('[data-host="origins-strawman"]')).toBeEmpty();
+    await page.locator('#origins-strawman-run').click();
+    const straw = page.locator('[data-host="origins-strawman"]');
+    await expect(straw.locator('[data-strawman-opened="true"]')).toBeVisible({ timeout: 180_000 });
+    await expect(straw.locator('[data-verdict="strawman"]')).toContainText('ALARM');
+    await expect(straw).toContainText('Alice alone: refused. Bob alone: refused.');
+
+    await page.locator('#origins-real-run').click();
+    const real = page.locator('[data-host="origins-real"]');
+    await expect(real.locator('[data-verdict="real-pool"]')).toContainText('Blocked', { timeout: 180_000 });
+    await expect(real.locator('[data-field="mixed-equals-y"]')).toHaveText('no');
+    const own = (await real.locator('[data-field="own-at-0"]').textContent())!.trim();
+    const mixed = (await real.locator('[data-field="mixed-at-0"]').textContent())!.trim();
+    expect(own).not.toBe(mixed);
+  });
+
+  test('Fuzzy threshold on both sides of d, two d-subsets agree, and d above |omega| is refused by name', async ({ page }) => {
+    test.setTimeout(300_000);
+    await boot(page);
+    const host = page.locator('[data-host="origins-fuzzy"]');
+    // Default reading F1 F2 F3 F4 F7 against enrolled F1..F6: overlap 4.
+    await page.locator('#fz-d').selectOption('3');
+    await page.locator('#origins-fuzzy-run').click();
+    await expect(host.locator('[data-verdict="fuzzy"]')).toContainText('Opened: 4 features overlap and d = 3', { timeout: 180_000 });
+    const a = (await host.locator('[data-field="subset-a"]').textContent())!.trim();
+    const b = (await host.locator('[data-field="subset-b"]').textContent())!.trim();
+    expect(a.length).toBeGreaterThan(10);
+    expect(a).toBe(b);
+    await expect(host.locator('[data-verdict="fuzzy-subsets"]')).toContainText('identical');
+    // Points, not a curve: six rows, one per enrolled feature.
+    await expect(host.locator('table').last().locator('tbody tr')).toHaveCount(6);
+
+    // No-op guard, then retirement.
+    await page.locator('#fz-d').selectOption('3');
+    await expect(host.locator('[data-retired]')).toHaveCount(0);
+    await page.locator('#fz-d').selectOption('5');
+    await expect(host.locator('[data-retired="true"]')).toBeVisible();
+    await page.locator('#origins-fuzzy-run').click();
+    await expect(host.locator('[data-verdict="fuzzy"]')).toContainText('Refused: 4 features overlap but d = 5', { timeout: 180_000 });
+    await expect(host).toContainText('THRESHOLD_NOT_MET');
+
+    await page.locator('#fz-d').selectOption('7');
+    await page.locator('#origins-fuzzy-run').click();
+    await expect(host.locator('[data-code="THRESHOLD_TOO_LARGE"]')).toContainText('d = 7 is larger than |omega| = 6');
+  });
+
+  test('GPSW trees: nested gates open, a reused attribute needs no copies, and malformed or out-of-universe inputs fail closed by name', async ({ page }) => {
+    test.setTimeout(300_000);
+    await boot(page);
+    const host = page.locator('[data-host="origins-tree"]');
+    // Default: Night OR (Doctor AND 2-of-(Cardio, ER, F1)) against {Doctor, ER, F1}.
+    await page.locator('#origins-tree-run').click();
+    await expect(host.locator('[data-verdict="tree"]')).toContainText('Opened', { timeout: 180_000 });
+
+    await page.locator('#tr-tree').selectOption('reuse');
+    await expect(host.locator('[data-retired="true"]')).toBeVisible();
+    await page.locator('#origins-tree-run').click();
+    await expect(host.locator('[data-verdict="tree"]')).toContainText('Opened', { timeout: 180_000 });
+    await expect(host.locator('[data-field="leaf-count"]')).toContainText('4 leaf components in G2, 2 of them for Doctor');
+
+    await page.locator('#tr-tree').selectOption('bad-index');
+    await page.locator('#origins-tree-run').click();
+    await expect(host.locator('[data-code="INDEX_REPEATED"]')).toContainText('repeats under one gate');
+
+    await page.locator('#tr-tree').selectOption('bad-k');
+    await page.locator('#origins-tree-run').click();
+    await expect(host.locator('[data-code="MALFORMED_POLICY"]')).toContainText('k = 3, num = 2');
+
+    await page.locator('#tr-tree').selectOption('and');
+    await page.locator('#tr-Surgeon').check();
+    await page.locator('#origins-tree-run').click();
+    await expect(host.locator('[data-code="ATTR_OUTSIDE_UNIVERSE"]')).toContainText('clause 4.2.4.1');
+  });
+
+  test('small universe, counted: GPSW grows one G1 element per attribute, FAME does not grow', async ({ page }) => {
+    test.setTimeout(240_000);
+    await boot(page);
+    await page.locator('#origins-universe-run').click();
+    const fame: string[] = [];
+    for (const n of [4, 8, 16, 32]) {
+      await expect(page.locator(`[data-field="gpsw-pk-${n}"]`)).toHaveText(`${n} G1 + 1 GT`, { timeout: 120_000 });
+      fame.push((await page.locator(`[data-field="fame-pk-${n}"]`).textContent())!.trim());
+    }
+    expect(new Set(fame).size).toBe(1);
+  });
+
+  test('the origins scope does not carry the symmetric-group proofs over', async ({ page }) => {
+    await boot(page);
+    const scope = page.locator('#origins details.disclose');
+    await scope.locator('summary').click();
+    await expect(scope).toContainText('does not carry either proof over to the Type-3 placement');
+  });
+});
+
+test.describe('ABAC and the ETSI standards (Exhibit 14)', () => {
+  test('ABAC and ABE agree on every attribute set, recomputed from the table, and the differences are measured', async ({ page }) => {
+    test.setTimeout(300_000);
+    await boot(page);
+    await expect(page.locator('#standards [data-modeled="true"]')).toHaveText('MODELED, NOT CRYPTOGRAPHY');
+    for (const choice of ['pair', 'two-of-three', 'reuse']) {
+      await page.locator('#abac-policy').selectOption(choice);
+      await page.locator('#abac-run').click();
+      const host = page.locator('[data-host="abac"]');
+      await expect(host.locator('[data-verdict="abac-agrees"]')).toBeVisible({ timeout: 180_000 });
+      const abac = await host.locator('[data-abac]').evaluateAll((els) => els.map((e) => e.getAttribute('data-abac')));
+      const abe = await host.locator('[data-abe]').evaluateAll((els) => els.map((e) => e.getAttribute('data-abe')));
+      expect(abac).toHaveLength(6);
+      expect(abe).toEqual(abac);
+      await expect(host.locator('[data-verdict="abac-agrees"]')).toContainText('agree on all 6');
+    }
+    const host = page.locator('[data-host="abac"]');
+    await expect(host.locator('[data-field="abac-stores-message"]')).toHaveText('yes');
+    await expect(host.locator('[data-field="abe-stores-message"]')).toHaveText('no');
+    await expect(host.locator('[data-field="abac-before"]')).toHaveText('permit');
+    await expect(host.locator('[data-field="abac-after"]')).toContainText('deny');
+    await expect(host.locator('[data-field="abe-old-key-after"]')).toContainText('old key still decrypts');
+    await expect(host.locator('[data-field="abe-new-key"]')).toHaveText('no');
+    await expect(host.locator('[data-field="authority-reads"]')).toContainText('yes');
+
+    await page.locator('#abac-policy').selectOption('reuse');
+    await expect(host.locator('[data-retired]')).toHaveCount(0);
+    await page.locator('#abac-policy').selectOption('pair');
+    await expect(host.locator('[data-retired="true"]')).toBeVisible();
+  });
+
+  test('the ETSI clause map claims exactly the three KEMs this lab runs', async ({ page }) => {
+    await boot(page);
+    const implemented = await page.locator('#standards [data-implemented="true"]').evaluateAll((els) => els.map((e) => e.getAttribute('data-etsi')));
+    expect(implemented).toEqual(['CP-FAME-KEM', 'KP-FAME-KEM', 'KP-GSPW-KEM']);
+    for (const item of ['CP-WATERS-KEM', 'Hybrid encryption (CPA)', 'CCA-secure variants by re-encryption', 'Revocation']) {
+      await expect(page.locator(`#standards [data-etsi="${item}"]`)).toHaveText('not implemented');
+    }
+  });
+});
