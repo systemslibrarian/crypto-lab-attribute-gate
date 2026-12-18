@@ -1,75 +1,205 @@
 name: Deploy to GitHub Pages
+
+# One workflow, three triggers, and each one is load bearing:
+#
+#   push          — the ordinary path: land on main, gate, deploy.
+#   pull_request  — the gate must judge PRs too, or Dependabot opens bumps with
+#                   no CI signal on any of them (§6.1).
+#   workflow_dispatch — a merge performed with secrets.GITHUB_TOKEN raises NO
+#                   push event; GitHub suppresses them so workflows cannot
+#                   retrigger themselves. Without this trigger an auto-merged
+#                   bump would land on main and the live site would keep
+#                   serving the previous build, with no red run anywhere to say
+#                   so (§6.2). It is also the by-hand re-run.
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
 permissions:
   contents: read
+  pages: write
+  id-token: write
+
 concurrency:
-  group: pages-main
-  cancel-in-progress: false
+  # NOT a bare `pages`: with cancel-in-progress, a pull-request run would
+  # cancel a live deploy of main.
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          fetch-depth: 2
-          persist-credentials: false
-      - name: Verify the authorized source
+      - uses: actions/checkout@v7
+      - name: No reviewed-release bypass in any workflow
+        # Fleet rule, 2026-11-30, reason corrected the same day. A one-time
+        # "reviewed release" path swapped the ordinary gate for a narrower
+        # substitute, so a green Pages run proved nothing about the unit,
+        # accessibility or mutation suites. This step greps the CHECKOUT, which is
+        # the point of putting it here: the sweep that removed those paths greped
+        # working trees last fetched eleven days earlier, so it read 41 labs as
+        # clean whose pins were already upstream and left 19 more carrying a live
+        # bypass on main. An earlier version of this comment blamed the publisher
+        # for re-adding them within hours; that was this sweep's own stale-clone
+        # error, not a re-add. The bracket in each pattern stops this step matching
+        # its own source.
         run: |
           set -euo pipefail
-          [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main && "$GITHUB_RUN_ATTEMPT" == 1 ]]
-          [[ "$(git rev-parse HEAD^)" = '5cde2444ac59e5784ea3c2c7479005fda892fc5b' ]]
-          source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
-          test "$source" = 'b83f0844becbb176ee1453ef1b49a0ba23a1f2f8ccc46d3e9545313d517781aa'
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+          if grep -rInE '[R]EVIEWED_FIX|[R]EVIEWED_PRESENTATION|[c]lassroom_release' .github/workflows; then
+            echo "::error::a reviewed-release flag is back in a workflow - the ordinary gate must not be skippable"
+            exit 1
+          fi
+          if grep -rInE 'github\.event\.[b]efore' .github/workflows; then
+            echo "::error::a push-range commit pin is back in a workflow - same mechanism, no name"
+            exit 1
+          fi
+      - uses: actions/setup-node@v7
         with:
-          node-version: 24.24.0
+          node-version: 22
           cache: npm
       - run: npm ci
-      - name: Check the reviewed classroom behavior and accessibility
+
+      # The WHOLE suite gates the deploy, not just the a11y half. A 2026-08-14
+      # sweep found 29 repos running `test:a11y` alone, so their unit and
+      # algorithmic suites never blocked a publish -- those repos could ship a
+      # build whose cryptography was broken so long as the browser specs passed.
+      - name: Unit tests (Vitest, incl. spec KATs and the pinned vectors)
+        run: npm test
+
+      - name: Build (typecheck gates the build)
+        run: npm run build
+
+      # The independent exponent-level model (python/kp_gpsw_model.py) checks
+      # the KP-FAME and GPSW vectors by a second route, and the student kit's
+      # tests ride along. Pinned vectors that only the browser code has ever
+      # produced would prove nothing, so this gates the deploy too.
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Python model and kit tests
         run: |
-          set -euo pipefail
-          npx vitest run src/fame/msp.test.ts
-          npm run build
-          npx playwright install chromium
-          npx playwright test e2e/claims.spec.ts -g 'MALFORMED_POLICY names|sealed byte count' --workers=1
-      - name: Match the authorized build
-        run: |
-          set -euo pipefail
-          expected=$(mktemp)
-          cat > "$expected" <<'SHA256'
-          988bbf5184ed51d0cbe3a9bdcf00d1a30f7d4e1d0758ccb1cb25046a4077836a  dist/assets/index-BgQ6Rtne.js
-          d03c29c684c36bec891397548b39e3bb368aa2f8e719befd8f9e9bd18007d23f  dist/assets/index-BgQ6Rtne.js.map
-          1865458b8df2266b0c77149b10f6c4f2f3acc51b350db72ebcbd5e97e923f438  dist/assets/index-Co237HQ8.css
-          ab3f85938120b0b7bc9887216d955b77933ef7ea64ee896d410df871b1676241  dist/assets/runtime-C0qJ7dww.js
-          3c13f705c3fcd59966c0000c617454b2e81b900faa89616e497ffe13f7593200  dist/assets/runtime-C0qJ7dww.js.map
-          2a4821fbbc73afe3ce941677ae9f642f1e5b75aa3436acd0b39b8118d6515901  dist/assets/student-challenge-CrbdNxsJ.css
-          c1d577da5fdd516259d7f825a39ece257a08f0ff8068f54e7e1486f1d6b09745  dist/assets/student-challenge-dmjMSHYt.js
-          4e88438e62799cbc27d30b6d762a51c4b391f2c89a419b62c93ec0a39ce76c7f  dist/assets/student-challenge-dmjMSHYt.js.map
-          fdb3ccc1d684ab9224454ee02523be89156c65a033345af9be937515c99b0885  dist/attribute-gate-python-kit.zip
-          0cbae2086ac11eca010ac25c99ea0b1c2014e2addda4435b89a1ced13d40dead  dist/index.html
-          8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d  dist/pyodide/pyodide-lock.json
-          22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972  dist/pyodide/pyodide.asm.mjs
-          e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329  dist/pyodide/pyodide.asm.wasm
-          f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d  dist/pyodide/pyodide.mjs
-          2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28  dist/pyodide/python_stdlib.zip
-          SHA256
-          find dist -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | diff -u "$expected" -
-          jq -n --arg sha "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" '{sha:$sha,run:$run}' > dist/deployment.json
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
+          python3 -m pip install -r python/requirements.txt
+          cd python && python3 -m unittest discover -s tests -v
+
+      # NEVER `--with-deps`. That apt step wedged 547 CI runs across this fleet.
+      - name: Install Playwright browser
+        run: npx playwright install chromium
+
+      - name: Accessibility gate (axe-core, WCAG 2.1 A/AA)
+        run: npm run test:a11y
+
+      - name: Claims suite (does the page tell the truth)
+        run: npm run test:claims
+
+      # Clean-baseline mutation gate. The nine mutations the README has documented
+      # by hand plus six for Exhibits 12-14, replayed by scripts/mutations.mjs:
+      # each is owned by ONE named test (fourteen Vitest, one Playwright a11y
+      # scan), must change the production
+      # bundle, and must turn its owner red on a test failure -- timeouts, crashes
+      # and a preview server that failed to start are refused rather than counted.
+      - name: Mutation gate (clean baseline, named owning tests)
+        run: npm run test:mutations
+
+      - name: Upload mutation evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: mutation-evidence
+          path: mutation-evidence.json
+          if-no-files-found: error
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+
   deploy:
     needs: build
+    # NOT `== 'push'`. That would also skip workflow_dispatch, which is the one
+    # trigger §6.2 depends on: the dispatched run would build, pass the gate,
+    # and skip the deploy job, so the site would still never update.
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    permissions:
-      pages: write
-      id-token: write
     steps:
       - id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+        uses: actions/deploy-pages@v5
+
+  # Dependabot only. `needs: build` is the whole safety argument -- the gate
+  # decides, not the version number. A major that actually breaks this lab
+  # fails the gate and the pull request stays open for a human.
+  dependabot-auto-merge:
+    needs: build
+    if: github.event_name == 'pull_request' && github.actor == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      # Required by the deploy dispatch below. Without it `gh workflow run`
+      # returns HTTP 403 "Resource not accessible by integration", the merged
+      # bump never deploys, and a `|| echo` fallback hides it.
+      actions: write
+    steps:
+      - id: meta
+        uses: dependabot/fetch-metadata@v3
+
+      - name: Merge any bump whose gate went green
+        if: steps.meta.outputs.update-type != 'version-update:semver-major'
+        # Retry: a sibling pull request merging first moves main underneath us
+        # and GitHub rejects with "Base branch was modified". That is benign, so
+        # try again rather than failing the run over a race.
+        #
+        # `merged=1` is load bearing: it is set only in the branch the `gh pr
+        # merge` command's own exit status selects, and the Deploy step below
+        # guards on it as `env.merged`. Nothing downstream re-asks the API
+        # whether the merge landed, so do not "simplify" this echo away.
+        run: |
+          for attempt in 1 2 3; do
+            if gh pr merge --squash --delete-branch "$PR_URL"; then
+              echo "merged=1" >> "$GITHUB_ENV"
+              exit 0
+            fi
+            echo "merge attempt $attempt failed; base branch may have moved - retrying"
+            sleep 15
+          done
+          echo "::warning::gate passed but the merge did not land after 3 attempts;"
+          echo "::warning::leaving this PR open - Dependabot will rebase and retry."
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # A merge made with GITHUB_TOKEN raises no push event -- GitHub suppresses
+      # them so workflows cannot retrigger themselves -- so deploy would never run
+      # and the site would keep serving the previous build. Ask for it explicitly;
+      # a workflow_dispatch through the API is not suppressed. The dispatched run
+      # is the same gate-then-deploy pipeline, so a bad merge still ships nothing.
+      #
+      # The guard is `env.merged` -- the flag the step above writes to
+      # $GITHUB_ENV from the exit status of the `gh pr merge` that actually did
+      # the merging. $GITHUB_ENV is the right mechanism here and only here: a
+      # value written to it is visible to LATER steps, never the current one,
+      # and the merge is the prior step.
+      #
+      # What is deliberately NOT here is a second API query asking whether the
+      # pull request we just merged reached the MERGED state. That question can
+      # fail -- rate limit, transient 5xx, a token that lost scope, a PR object
+      # not yet consistent -- and when it does the pipeline emits nothing,
+      # `grep -q` matches nothing, the `if` takes the else branch, and the step
+      # exits 0 having dispatched nothing and printed nothing. Not even a
+      # warning, because the `|| echo` guarded a `gh workflow run` that was
+      # never reached. The merge's own exit status cannot fail to be observed,
+      # so it is what decides.
+      #
+      # `shell: bash` does not fix that shape: inside an `if` condition a failing
+      # pipeline takes the else branch with or without pipefail, and `set -e` is
+      # exempt in that position.
+      - name: Deploy the merged result
+        if: success() && env.merged == '1'
+        run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
