@@ -12,6 +12,7 @@ import { FAILURE_CODES, FAILURE_CODE_IDS } from '../fame/codes';
 import { deriveAesKey, HKDF_INFO, HKDF_SALT, toHex } from '../fame/kem';
 import { policyToMsp, reconstruct, type Msp } from '../fame/msp';
 import {
+  MAX_NAME_LENGTH,
   PRESETS,
   addLeaf,
   attr,
@@ -241,7 +242,8 @@ export class App {
         id: 'custom-attr',
         type: 'text',
         placeholder: 'e.g. Radiology',
-        maxlength: '48',
+        maxlength: String(MAX_NAME_LENGTH),
+        'aria-describedby': 'custom-attr-help',
         spellcheck: 'false',
       },
     });
@@ -290,8 +292,11 @@ export class App {
       ),
       el('p', {
         class: 'panel-lede',
+        attrs: { id: 'custom-attr-help' },
         text:
-          'FAME hashes attribute names instead of enrolling a fixed universe. This lab accepts names of 1–48 characters from [A-Za-z0-9 _.-+/]; the one-use transform reserves the colon, and every invalid name is refused explicitly.',
+          'FAME hashes attribute names instead of enrolling a fixed universe. ' +
+          `This lab trims surrounding whitespace and accepts names of 1–${MAX_NAME_LENGTH} ASCII characters. ` +
+          'Start with a letter or digit. The remaining characters may include spaces, underscores, dots, hyphens, plus signs and slashes. Colons are reserved.',
       }),
       el(
         'div',

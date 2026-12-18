@@ -135,7 +135,7 @@ export function validatePolicy(root: PolicyNode): void {
       if (!NAME_RE.test(node.name)) {
         throw new PolicyError(
           'MALFORMED_POLICY',
-          `attribute name "${node.name}" has characters outside [A-Za-z0-9 _.-+/]`,
+          `attribute name "${node.name}" must start with an ASCII letter or digit and use only [A-Za-z0-9 _.-+/]`,
         );
       }
       return;

@@ -373,7 +373,10 @@ test.describe('every failure path names its actual cause', () => {
     const before = await page.locator('[data-host="formula"] code').innerText();
     const rowsBefore = await page.locator('[data-host="matrix"] tbody tr').count();
 
-    await page.fill('#custom-attr', 'Doctor:1');
+    const input = page.getByRole('textbox', { name: 'Custom attribute' });
+    await expect(input).toHaveAttribute('maxlength', '48');
+    await expect(input).toHaveAccessibleDescription(/trims surrounding whitespace.*Start with a letter or digit/);
+    await input.fill('Doctor:1');
     await page.getByRole('button', { name: 'Add a custom attribute' }).click();
     const verdict = page.locator('[data-host="seal-status"] .verdict-fail');
     await expect(verdict).toHaveAttribute('data-code', 'MALFORMED_POLICY');
@@ -383,6 +386,16 @@ test.describe('every failure path names its actual cause', () => {
     // Fail-closed: the rejected policy was not adopted.
     await expect(page.locator('[data-host="formula"] code')).toHaveText(before);
     await expect(page.locator('[data-host="matrix"] tbody tr')).toHaveCount(rowsBefore);
+
+    await input.fill('-Radiology');
+    await page.getByRole('button', { name: 'Add a custom attribute' }).click();
+    await expect(verdict).toContainText('must start with an ASCII letter or digit');
+    await expect(page.locator('[data-host="formula"] code')).toHaveText(before);
+    await expect(page.locator('[data-host="matrix"] tbody tr')).toHaveCount(rowsBefore);
+
+    const { violations } = await new AxeBuilder({ page }).include('#custom-attr').include('#custom-attr-help')
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+    expect(violations).toEqual([]);
   });
 
   test('COLLUSION_BLOCKED: the policy passes, the ledger explains it, both directions fail', async ({
