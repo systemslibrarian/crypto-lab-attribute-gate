@@ -565,7 +565,7 @@ describe('RW15-specific KEM/KDF/AEAD boundary', () => {
     const f = fixture('rw15-kem');
     const rng = seededRandom('rw15-kem-seal');
     const aad = `${formatRwPolicy(f.lsss.policy)}|Hospital|Board`;
-    const sealed = await rwSealRecord(f.message, 'bounded teaching record', aad, rng);
+    const sealed = await rwSealRecord(f.message, '\uFEFF bounded\uFEFF teaching record é 🙂 ', aad, rng);
     const decrypted = rwDecrypt(f.ciphertext, 'gid:alice', [
       f.aliceDoctor,
       f.aliceCardiology,
@@ -574,7 +574,7 @@ describe('RW15-specific KEM/KDF/AEAD boundary', () => {
     if (!decrypted.ok) return;
     await expect(rwOpenRecord(decrypted.recovered, sealed)).resolves.toEqual({
       ok: true,
-      plaintext: 'bounded teaching record',
+      plaintext: '\uFEFF bounded\uFEFF teaching record é 🙂 ',
     });
 
     const other = rwRandomGT(seededRandom('rw15-kem-wrong'), 'wrong').element;

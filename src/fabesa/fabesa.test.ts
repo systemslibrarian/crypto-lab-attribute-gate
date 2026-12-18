@@ -328,15 +328,16 @@ describe('the partially hidden boundary', () => {
 
 describe('bounded public-name candidate search with AEAD as the only oracle', () => {
   it('opens a correct one-row envelope without receiving expected plaintext', async () => {
+    const record = '\uFEFF classroom\uFEFF note é 🙂 ';
     const rng = seededRandom('fabesa:hybrid-correct');
     const { pk, msk } = setup(rng);
     const policy = single('Department', 'Cardiology');
     const key = keygen(pk, msk, [{ name: 'Department', value: 'Cardiology' }], rng, 'alice');
-    const envelope = await sealEnvelope(pk, policy, RECORD, rng, 'lesson/v1', 'record');
+    const envelope = await sealEnvelope(pk, policy, record, rng, 'lesson/v1', 'record');
     const opened = await openEnvelope(envelope, key);
     expect(opened.ok).toBe(true);
     if (!opened.ok) return;
-    expect(opened.plaintext).toBe(RECORD);
+    expect(opened.plaintext).toBe(record);
     expect(opened.attempts).toEqual([
       {
         candidate: { terms: [{ rowIndex: 1, coefficient: 1n }] },

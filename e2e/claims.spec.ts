@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 import { FAILURE_CODES, FAILURE_CODE_IDS } from '../src/fame/codes';
 import { ORDER } from '../src/fame/bls';
 
@@ -299,7 +300,7 @@ test.describe('the headline claim, recomputed from what is on screen', () => {
     page,
   }) => {
     await boot(page);
-    const record = 'Ward 3B admission note';
+    const record = '\uFEFF Ward 3B\uFEFF classroom note é 🙂 ';
     await page.fill('#record-input', record);
     await page.getByRole('button', { name: 'Seal the record under this policy' }).click();
     await expect(page.locator('[data-host="seal-status"] .verdict-pass')).toBeVisible();
@@ -314,7 +315,11 @@ test.describe('the headline claim, recomputed from what is on screen', () => {
 
     // And opening it returns exactly those bytes.
     await page.getByRole('button', { name: /Try to open the sealed record with Alice/ }).click();
-    await expect(page.locator('[data-host="attempt"] .verdict-plain')).toHaveText(record);
+    const opened = page.locator('[data-host="attempt"] .verdict-plain');
+    await expect.poll(() => opened.textContent()).toBe(record);
+    const { violations } = await new AxeBuilder({ page }).include('[data-host="attempt"]')
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+    expect(violations).toEqual([]);
   });
 });
 

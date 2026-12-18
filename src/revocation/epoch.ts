@@ -75,7 +75,7 @@ const GCM_TAG_BYTES = 16;
 const SHA256_BYTES = 32;
 const ACCESS_HKDF_SALT = utf8('crypto-lab-attribute-gate/epoch-access/salt/v1');
 const ACCESS_HKDF_INFO = utf8('crypto-lab-attribute-gate/epoch-access/DEK-wrap/v1');
-const decoder = new TextDecoder('utf-8', { fatal: true });
+const decoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
 
 /* -------------------------------------------------------------------------- */
 /* Public state and result types                                              */

@@ -86,7 +86,7 @@ describe('bounded epoch gating and owner-assisted DEK rewrap', () => {
       owner,
       'record-new',
       doctorPolicy,
-      'record created after Bob was revoked',
+      '\uFEFF record\uFEFF created after Bob was revoked é 🙂 ',
     );
     newSnapshot = takeStorageSnapshot(newRecord);
     aliceEpoch2 = issued(
@@ -111,7 +111,7 @@ describe('bounded epoch gating and owner-assisted DEK rewrap', () => {
     expect(opened).toMatchObject({
       ok: true,
       code: 'OPENED',
-      plaintext: 'record created after Bob was revoked',
+      plaintext: '\uFEFF record\uFEFF created after Bob was revoked é 🙂 ',
       epoch: 2,
       revision: 1,
     });
@@ -265,7 +265,7 @@ describe('bounded epoch gating and owner-assisted DEK rewrap', () => {
     expect(opened).toEqual({
       ok: true,
       code: 'OPENED',
-      plaintext: 'record created after Bob was revoked',
+      plaintext: '\uFEFF record\uFEFF created after Bob was revoked é 🙂 ',
       objectId: 'record-new',
       contentVersion: 1,
     });
@@ -281,7 +281,7 @@ describe('bounded epoch gating and owner-assisted DEK rewrap', () => {
     expect(escrow.keyElements).toBe(12);
     expect(escrow.open).toMatchObject({
       ok: true,
-      plaintext: 'record created after Bob was revoked',
+      plaintext: '\uFEFF record\uFEFF created after Bob was revoked é 🙂 ',
     });
   });
 
@@ -864,7 +864,7 @@ describe('bounded epoch gating and owner-assisted DEK rewrap', () => {
     });
     expect(costs.payloadPlaintextBytesEncrypted).toBe(
       new TextEncoder().encode('record created in epoch one').length +
-        new TextEncoder().encode('record created after Bob was revoked').length,
+        new TextEncoder().encode('\uFEFF record\uFEFF created after Bob was revoked é 🙂 ').length,
     );
     expect(costs.accessHeaderBytesWritten).toBeGreaterThan(0);
   });

@@ -49,7 +49,7 @@ export const FABESA_HKDF_SALT = 'crypto-lab-attribute-gate/FABESA-CP-A2BE-KEM/sa
 export const FABESA_GCM_NONCE_BYTES = 12;
 
 const enc = new TextEncoder();
-const dec = new TextDecoder('utf-8', { fatal: true });
+const dec = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
 
 export interface FabesaEnvelope {
   readonly abe: Ciphertext;

@@ -7,7 +7,7 @@ export const RW15_HKDF_SALT = 'crypto-lab-attribute-gate/RW15-KEM/salt/v1';
 export const RW15_GCM_NONCE_BYTES = 12;
 
 const encoder = new TextEncoder();
-const decoder = new TextDecoder();
+const decoder = new TextDecoder('utf-8', { ignoreBOM: true });
 
 async function deriveKey(shared: GTElement): Promise<CryptoKey> {
   const base = await crypto.subtle.importKey(

@@ -72,16 +72,17 @@ describe('failure codes are a closed, exported set', () => {
 
 describe('the hybrid pipeline', () => {
   it('round-trips the record through KEM, KDF and AEAD', async () => {
+    const record = '\uFEFF classroom\uFEFF note é 🙂 ';
     const state = lab('hybrid');
     const policy = or([and([attr('Doctor'), attr('Cardiology')]), attr('Emergency')]);
     observePolicy(state, policy);
     issueAll(state);
-    const env = await sealUnder(state, policy, RECORD);
+    const env = await sealUnder(state, policy, record);
 
     const alice = await attemptOpen(env, keyOf(state, 'Alice'));
     expect(alice.outcome).toBe('opened');
     expect(alice.code).toBe(SUCCESS_CODE.id);
-    expect(alice.plaintext).toBe(RECORD);
+    expect(alice.plaintext).toBe(record);
     expect(alice.recoveredMatches).toBe(true);
     expect(alice.aeadAccepted).toBe(true);
   });
