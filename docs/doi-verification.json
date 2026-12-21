@@ -1,0 +1,328 @@
+{
+  "checkedUtc": "2026-12-21T15:20:52.913670+00:00",
+  "scope": "Existing construction-reading bibliography: DOI, author, title, year and edition metadata plus passive citation/interface checks. Existing scientific notes, cryptographic implementations and attack exercises not re-evaluated or changed.",
+  "sectionSelector": "#lecture-reading",
+  "displayOrder": [
+    "EP2017-0807",
+    "CL328",
+    "EP2015-0016",
+    "EP2013-0762",
+    "CL19554",
+    "CL433",
+    "CL305",
+    "ETSI-TS-103532",
+    "ETSI-TS-103458",
+    "NIST-SP-800-162"
+  ],
+  "records": [
+    {
+      "doi": "10.1145/3133956.3134014",
+      "crossrefDoi": "10.1145/3133956.3134014",
+      "title": "FAME: Fast Attribute-based Message Encryption",
+      "crossrefTitle": [
+        "FAME"
+      ],
+      "crossrefSubtitle": [
+        "Fast Attribute-based Message Encryption"
+      ],
+      "authors": [
+        "Shashank Agrawal",
+        "Melissa Chase"
+      ],
+      "year": 2017,
+      "crossrefIssued": {
+        "date-parts": [
+          [
+            2017,
+            10,
+            30
+          ]
+        ]
+      },
+      "publisher": "ACM",
+      "venue": "Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security",
+      "crossrefPages": "665-682",
+      "officialSource": "https://doi.org/10.1145/3133956.3134014",
+      "crossrefSource": "https://api.crossref.org/works/10.1145/3133956.3134014",
+      "catalogId": "EP2017-0807",
+      "catalogRowAtCheck": 19955,
+      "sourcePaperId": "EP2017-0807",
+      "displayCitation": "Shashank Agrawal and Melissa Chase, “FAME,” Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security, 2017, pp. 665–682",
+      "catalogTitleAtCheck": "FAME: Fast Attribute-based Message Encryption",
+      "catalogEditionNote": "The existing catalog identity represents an ePrint record of this work. This DOI identifies the separately cited publisher edition; catalog-copy byte equivalence was not checked.",
+      "editionNote": "The existing visible citation abbreviates the title to FAME. The complete registered title and subtitle are recorded here."
+    },
+    {
+      "doi": "10.1145/3658644.3670321",
+      "crossrefDoi": "10.1145/3658644.3670321",
+      "title": "FABESA: Fast (and Anonymous) Attribute-Based Encryption under Standard Assumption",
+      "crossrefTitle": [
+        "FABESA: Fast (and Anonymous) Attribute-Based Encryption under Standard Assumption"
+      ],
+      "crossrefSubtitle": [],
+      "authors": [
+        "Long Meng",
+        "Liqun Chen",
+        "Yangguang Tian",
+        "Mark Manulis"
+      ],
+      "year": 2024,
+      "crossrefIssued": {
+        "date-parts": [
+          [
+            2024,
+            12,
+            2
+          ]
+        ]
+      },
+      "publisher": "ACM",
+      "venue": "Proceedings of the 2024 on ACM SIGSAC Conference on Computer and Communications Security",
+      "crossrefPages": "4688-4702",
+      "officialSource": "https://doi.org/10.1145/3658644.3670321",
+      "crossrefSource": "https://api.crossref.org/works/10.1145/3658644.3670321",
+      "catalogId": "CL328",
+      "catalogRowAtCheck": 438,
+      "sourcePaperId": "CL328",
+      "displayCitation": "Long Meng, Liqun Chen, Yangguang Tian and Mark Manulis, “FABESA: Fast (and Anonymous) Attribute-Based Encryption under Standard Assumption,” Proceedings of the 2024 ACM SIGSAC Conference on Computer and Communications Security, 2024, pp. 4688–4702",
+      "catalogTitleAtCheck": "FABESA: Fast (and Anonymous) Attribute-Based Encryption under Standard Assumption"
+    },
+    {
+      "doi": "10.1007/978-3-662-47854-7_19",
+      "crossrefDoi": "10.1007/978-3-662-47854-7_19",
+      "title": "Efficient Statically-Secure Large-Universe Multi-Authority Attribute-Based Encryption",
+      "crossrefTitle": [
+        "Efficient Statically-Secure Large-Universe Multi-Authority Attribute-Based Encryption"
+      ],
+      "crossrefSubtitle": [],
+      "authors": [
+        "Yannis Rouselakis",
+        "Brent Waters"
+      ],
+      "year": 2015,
+      "crossrefIssued": {
+        "date-parts": [
+          [
+            2015
+          ]
+        ]
+      },
+      "publisher": "Springer Berlin Heidelberg",
+      "venue": "Financial Cryptography and Data Security",
+      "crossrefPages": "315-332",
+      "officialSource": "https://doi.org/10.1007/978-3-662-47854-7_19",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/978-3-662-47854-7_19",
+      "catalogId": "EP2015-0016",
+      "catalogRowAtCheck": 17179,
+      "sourcePaperId": "EP2015-0016",
+      "displayCitation": "Yannis Rouselakis and Brent Waters, “Efficient Statically-Secure Large-Universe Multi-Authority Attribute-Based Encryption,” Lecture Notes in Computer Science, 2015, pp. 315–332",
+      "catalogTitleAtCheck": "Efficient Statically-Secure Large-Universe Multi-Authority Attribute-Based Encryption",
+      "catalogEditionNote": "The existing catalog identity represents an ePrint record of this work. This DOI identifies the separately cited publisher edition; catalog-copy byte equivalence was not checked."
+    },
+    {
+      "doi": "10.1016/j.tcs.2016.12.027",
+      "crossrefDoi": "10.1016/j.tcs.2016.12.027",
+      "title": "Self-updatable encryption: Time constrained access control with hidden attributes and better efficiency",
+      "crossrefTitle": [
+        "Self-updatable encryption: Time constrained access control with hidden attributes and better efficiency"
+      ],
+      "crossrefSubtitle": [],
+      "authors": [
+        "Kwangsu Lee",
+        "Seung Geol Choi",
+        "Dong Hoon Lee",
+        "Jong Hwan Park",
+        "Moti Yung"
+      ],
+      "year": 2017,
+      "crossrefIssued": {
+        "date-parts": [
+          [
+            2017,
+            3
+          ]
+        ]
+      },
+      "publisher": "Elsevier BV",
+      "venue": "Theoretical Computer Science",
+      "crossrefPages": "51-92",
+      "officialSource": "https://doi.org/10.1016/j.tcs.2016.12.027",
+      "crossrefSource": "https://api.crossref.org/works/10.1016/j.tcs.2016.12.027",
+      "catalogId": "EP2013-0762",
+      "catalogRowAtCheck": 16172,
+      "sourcePaperId": "EP2013-0762",
+      "displayCitation": "Kwangsu Lee, Seung Geol Choi, Dong Hoon Lee, Jong Hwan Park and Moti Yung, “Self-updatable encryption: Time constrained access control with hidden attributes and better efficiency,” Theoretical Computer Science, 667, 2017, pp. 51–92",
+      "catalogTitleAtCheck": "Self-Updatable Encryption: Time Constrained Access Control with Hidden Attributes and Better Efficiency",
+      "catalogEditionNote": "The existing catalog identity represents an ePrint record of this work. This DOI identifies the separately cited publisher edition; catalog-copy byte equivalence was not checked."
+    },
+    {
+      "doi": "10.1109/SP.2007.11",
+      "crossrefDoi": "10.1109/sp.2007.11",
+      "title": "Ciphertext-Policy Attribute-Based Encryption",
+      "crossrefTitle": [
+        "Ciphertext-Policy Attribute-Based Encryption"
+      ],
+      "crossrefSubtitle": [],
+      "authors": [
+        "John Bethencourt",
+        "Amit Sahai",
+        "Brent Waters"
+      ],
+      "year": 2007,
+      "crossrefIssued": {
+        "date-parts": [
+          [
+            2007,
+            5
+          ]
+        ]
+      },
+      "publisher": "IEEE",
+      "venue": "2007 IEEE Symposium on Security and Privacy (SP '07)",
+      "crossrefPages": "321-334",
+      "officialSource": "https://doi.org/10.1109/SP.2007.11",
+      "crossrefSource": "https://api.crossref.org/works/10.1109/SP.2007.11",
+      "catalogId": "CL19554",
+      "catalogRowAtCheck": 44340,
+      "sourcePaperId": "CL19554",
+      "displayCitation": "John Bethencourt, Amit Sahai and Brent Waters, “Ciphertext-Policy Attribute-Based Encryption,” 2007 IEEE Symposium on Security and Privacy, 2007, pp. 321–334",
+      "catalogTitleAtCheck": "Ciphertext-Policy Attribute-Based Encryption"
+    },
+    {
+      "doi": "10.1007/11426639_27",
+      "crossrefDoi": "10.1007/11426639_27",
+      "title": "Fuzzy Identity-Based Encryption",
+      "crossrefTitle": [
+        "Fuzzy Identity-Based Encryption"
+      ],
+      "crossrefSubtitle": [],
+      "authors": [
+        "Amit Sahai",
+        "Brent Waters"
+      ],
+      "year": 2005,
+      "crossrefIssued": {
+        "date-parts": [
+          [
+            2005
+          ]
+        ]
+      },
+      "publisher": "Springer Berlin Heidelberg",
+      "venue": "Advances in Cryptology – EUROCRYPT 2005",
+      "crossrefPages": "457-473",
+      "officialSource": "https://doi.org/10.1007/11426639_27",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/11426639_27",
+      "catalogId": "CL433",
+      "catalogRowAtCheck": 544,
+      "sourcePaperId": "CL433",
+      "displayCitation": "Amit Sahai and Brent Waters, “Fuzzy Identity-Based Encryption,” Advances in Cryptology – EUROCRYPT 2005, Lecture Notes in Computer Science, 2005, pp. 457–473 (the catalog copy is the earlier IACR ePrint version, report 2004/086)",
+      "catalogTitleAtCheck": "Fuzzy Identity Based Encryption",
+      "catalogEditionNote": "The visible citation explicitly distinguishes the 2005 conference edition from the earlier ePrint 2004/086 catalog copy."
+    },
+    {
+      "doi": "10.1145/1180405.1180418",
+      "crossrefDoi": "10.1145/1180405.1180418",
+      "title": "Attribute-based encryption for fine-grained access control of encrypted data",
+      "crossrefTitle": [
+        "Attribute-based encryption for fine-grained access control of encrypted data"
+      ],
+      "crossrefSubtitle": [],
+      "authors": [
+        "Vipul Goyal",
+        "Omkant Pandey",
+        "Amit Sahai",
+        "Brent Waters"
+      ],
+      "year": 2006,
+      "crossrefIssued": {
+        "date-parts": [
+          [
+            2006,
+            10,
+            30
+          ]
+        ]
+      },
+      "publisher": "ACM",
+      "venue": "Proceedings of the 13th ACM conference on Computer and communications security",
+      "crossrefPages": "89-98",
+      "officialSource": "https://doi.org/10.1145/1180405.1180418",
+      "crossrefSource": "https://api.crossref.org/works/10.1145/1180405.1180418",
+      "catalogId": "CL305",
+      "catalogRowAtCheck": 413,
+      "sourcePaperId": "CL305",
+      "displayCitation": "Vipul Goyal, Omkant Pandey, Amit Sahai and Brent Waters, “Attribute-Based Encryption for Fine-Grained Access Control of Encrypted Data,” Proceedings of the 13th ACM Conference on Computer and Communications Security, 2006, pp. 89–98",
+      "catalogTitleAtCheck": "Attribute-Based Encryption for Fine-Grained Access Control of Encrypted Data"
+    },
+    {
+      "doi": "10.6028/NIST.SP.800-162",
+      "crossrefDoi": "10.6028/nist.sp.800-162",
+      "title": "Guide to Attribute Based Access Control (ABAC) Definition and Considerations",
+      "crossrefTitle": [
+        "Guide to Attribute Based Access Control (ABAC) Definition and Considerations"
+      ],
+      "crossrefSubtitle": [],
+      "authors": [
+        "Vincent C. Hu",
+        "David Ferraiolo",
+        "Rick Kuhn",
+        "Adam Schnitzer",
+        "Kenneth Sandlin",
+        "Robert Miller",
+        "Karen Scarfone"
+      ],
+      "year": 2014,
+      "crossrefIssued": {
+        "date-parts": [
+          [
+            2014,
+            1
+          ]
+        ]
+      },
+      "publisher": "National Institute of Standards and Technology",
+      "venue": "National Institute of Standards and Technology",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/sp/800/162/upd2/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.SP.800-162",
+      "catalogId": null,
+      "catalogRowAtCheck": null,
+      "sourcePaperId": "NIST-SP-800-162",
+      "displayCitation": "Vincent C. Hu, David Ferraiolo, Rick Kuhn, Adam Schnitzer, Kenneth Sandlin, Robert Miller and Karen Scarfone, “Guide to Attribute Based Access Control (ABAC) Definition and Considerations,” NIST Special Publication 800-162, National Institute of Standards and Technology, January 2014 (includes updates as of August 2019)",
+      "editionNote": "NIST identifies January 2014 publication with updates through 2 August 2019. Crossref lists Rick Kuhn; NIST’s landing page gives Richard Kuhn. The existing visible citation uses the Crossref byline. Its document label is retained as sourcePaperId; no Master Catalog identity was established."
+    }
+  ],
+  "otherReferences": [
+    {
+      "title": "CYBER; Attribute Based Encryption for Attribute Based Access Control",
+      "authors": [
+        "ETSI"
+      ],
+      "year": 2021,
+      "identifier": "ETSI TS 103 532 V1.2.1",
+      "catalogId": null,
+      "catalogRowAtCheck": null,
+      "sourcePaperId": "ETSI-TS-103532",
+      "officialSource": "https://www.etsi.org/deliver/etsi_ts/103500_103599/103532/01.02.01_60/ts_103532v010201p.pdf",
+      "displayCitation": "ETSI, “CYBER; Attribute Based Encryption for Attribute Based Access Control,” Technical Specification ETSI TS 103 532 V1.2.1, May 2021",
+      "citation": "ETSI, “CYBER; Attribute Based Encryption for Attribute Based Access Control,” Technical Specification ETSI TS 103 532 V1.2.1, May 2021",
+      "noDoiReason": "The official PDF title page identifies the May 2021 edition. No DOI is displayed in that selected standard."
+    },
+    {
+      "title": "CYBER; Application of Attribute Based Encryption (ABE) for PII and personal data protection on IoT devices, WLAN, cloud and mobile services – High level requirements",
+      "authors": [
+        "ETSI"
+      ],
+      "year": 2018,
+      "identifier": "ETSI TS 103 458 V1.1.1",
+      "catalogId": null,
+      "catalogRowAtCheck": null,
+      "sourcePaperId": "ETSI-TS-103458",
+      "officialSource": "https://www.etsi.org/deliver/etsi_ts/103400_103499/103458/01.01.01_60/ts_103458v010101p.pdf",
+      "displayCitation": "ETSI, “CYBER; Application of Attribute Based Encryption (ABE) for PII and personal data protection on IoT devices, WLAN, cloud and mobile services – High level requirements,” Technical Specification ETSI TS 103 458 V1.1.1, June 2018",
+      "citation": "ETSI, “CYBER; Application of Attribute Based Encryption (ABE) for PII and personal data protection on IoT devices, WLAN, cloud and mobile services – High level requirements,” Technical Specification ETSI TS 103 458 V1.1.1, June 2018",
+      "noDoiReason": "The official PDF title page identifies the June 2018 edition. No DOI is displayed in that selected standard."
+    }
+  ]
+}
