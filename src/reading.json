@@ -1,0 +1,88 @@
+[
+  {
+    "label": "FAME construction",
+    "citation": "Shashank Agrawal and Melissa Chase, “FAME,” Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security, 2017, pp. 665–682.",
+    "doi": "10.1145/3133956.3134014",
+    "catalogId": "EP2017-0807",
+    "checkedUtc": "2026-12-13",
+    "note": "Exhibit 1 — FAME construction: The main construction figure gives the Type-3 Setup, KeyGen, Encrypt and Decrypt equations executed by the first eight exhibits. Exhibit 5 — collusion resistance: The key-generation equations show the fresh per-user randomizers whose mixed components leave the residual displayed in this exhibit. Exhibit 12 — key policy: Appendix B gives the key-policy KeyGen, Encrypt and Decrypt this lesson runs from the same Setup as the ciphertext-policy scheme; check where each group element lands and how the one-use restriction moves to the ciphertext. Exhibit 13 — Fuzzy IBE and GPSW: Appendix F benchmarks GPSW in asymmetric groups, which is the placement this exhibit uses; the paper’s own proofs remain in symmetric groups. Challenge: The construction figure gives the parts of a KeyGen key: sk0, one component per attribute, and sk'. Your 3 bytes take these parts from Bob or Eve."
+  },
+  {
+    "label": "FABESA construction",
+    "citation": "Long Meng, Liqun Chen, Yangguang Tian and Mark Manulis, “FABESA: Fast (and Anonymous) Attribute-Based Encryption under Standard Assumption,” Proceedings of the 2024 ACM SIGSAC Conference on Computer and Communications Security, 2024, pp. 4688–4702.",
+    "doi": "10.1145/3658644.3670321",
+    "catalogId": "CL328",
+    "checkedUtc": "2026-12-13",
+    "note": "Exhibit 9 — FABESA: The CP-A2BE construction figure and the anonymity and multi-use discussions delimit the browser wrapper’s claim."
+  },
+  {
+    "label": "RW15 multi-authority construction",
+    "citation": "Yannis Rouselakis and Brent Waters, “Efficient Statically-Secure Large-Universe Multi-Authority Attribute-Based Encryption,” Lecture Notes in Computer Science, 2015, pp. 315–332.",
+    "doi": "10.1007/978-3-662-47854-7_19",
+    "catalogId": "EP2015-0016",
+    "checkedUtc": "2026-12-13",
+    "note": "Exhibit 10 — RW15: The construction binds independently issued key components to one global identifier and states the static-security model used by this lesson."
+  },
+  {
+    "label": "Self-updatable encryption",
+    "citation": "Kwangsu Lee, Seung Geol Choi, Dong Hoon Lee, Jong Hwan Park and Moti Yung, “Self-updatable encryption: Time constrained access control with hidden attributes and better efficiency,” Theoretical Computer Science, 667, 2017, pp. 51–92.",
+    "doi": "10.1016/j.tcs.2016.12.027",
+    "catalogId": "EP2013-0762",
+    "checkedUtc": "2026-12-13",
+    "note": "Exhibit 11 — update boundary: The public ciphertext-update mechanism shows what the owner-assisted rewrap adaptation does not implement or prove."
+  },
+  {
+    "label": "Classic ciphertext-policy ABE from access trees",
+    "citation": "John Bethencourt, Amit Sahai and Brent Waters, “Ciphertext-Policy Attribute-Based Encryption,” 2007 IEEE Symposium on Security and Privacy, 2007, pp. 321–334.",
+    "doi": "10.1109/SP.2007.11",
+    "catalogId": "CL19554",
+    "checkedUtc": "2026-12-13",
+    "note": "Exhibit 1 — FAME construction: Sections 3–4 give the classic access-tree construction and per-user randomization that motivates the page’s explicit Type-3 boundary. Exhibit 5 — collusion resistance: The collusion-resistance discussion supplies the earlier access-tree comparison without transferring its symmetric-pairing implementation to BLS12-381. Challenge: The abstract states that the scheme is secure against collusion attacks. This game tries such an attack on FAME: two users pool keys that each fail the policy alone."
+  },
+  {
+    "label": "Fuzzy identity-based encryption",
+    "citation": "Amit Sahai and Brent Waters, “Fuzzy Identity-Based Encryption,” Advances in Cryptology – EUROCRYPT 2005, Lecture Notes in Computer Science, 2005, pp. 457–473 (the catalog copy is the earlier IACR ePrint version, report 2004/086).",
+    "doi": "10.1007/11426639_27",
+    "catalogId": "CL433",
+    "checkedUtc": "2026-12-17",
+    "note": "Exhibit 13 — Fuzzy IBE and GPSW: Section 3 sets aside issuing one key per attribute because colluders can pool keys; Section 4 then gives each user a fresh random polynomial behind a single threshold gate. The strawman is the Section 3 design."
+  },
+  {
+    "label": "Key-policy ABE from access trees",
+    "citation": "Vipul Goyal, Omkant Pandey, Amit Sahai and Brent Waters, “Attribute-Based Encryption for Fine-Grained Access Control of Encrypted Data,” Proceedings of the 13th ACM Conference on Computer and Communications Security, 2006, pp. 89–98.",
+    "doi": "10.1145/1180405.1180418",
+    "catalogId": "CL305",
+    "checkedUtc": "2026-12-17",
+    "note": "Exhibit 12 — key policy: The introduction’s two-analyst example and the audit-log application near the end are the scenario retold here; the key-policy idea itself is the paper’s contribution. Exhibit 13 — Fuzzy IBE and GPSW: The Section 4 construction chooses one polynomial per tree node from the root down and decrypts from the leaves up by Lagrange interpolation; compare it with the tree exhibit’s gate table."
+  },
+  {
+    "label": "ETSI standard for attribute-based encryption",
+    "citation": "ETSI, “CYBER; Attribute Based Encryption for Attribute Based Access Control,” Technical Specification ETSI TS 103 532 V1.2.1, May 2021.",
+    "doi": null,
+    "officialSource": "https://www.etsi.org/deliver/etsi_ts/103500_103599/103532/01.02.01_60/ts_103532v010201p.pdf",
+    "linkLabel": "Official source (no DOI)",
+    "noDoiReason": "The official PDF title page identifies the May 2021 edition. No DOI is displayed in that selected standard.",
+    "catalogId": null,
+    "checkedUtc": "2026-12-17",
+    "note": "Exhibit 14 — ABAC and ETSI: Clause 4 specifies the four attribute-based KEMs and the hybrid and CCA wrappers; clauses 5 and 6 cover trust models and key distribution. The clause map on the page says which parts this lab implements. Cited by clause and paraphrased; ETSI restricts reproduction of its text."
+  },
+  {
+    "label": "ETSI requirements for uses of ABE",
+    "citation": "ETSI, “CYBER; Application of Attribute Based Encryption (ABE) for PII and personal data protection on IoT devices, WLAN, cloud and mobile services – High level requirements,” Technical Specification ETSI TS 103 458 V1.1.1, June 2018.",
+    "doi": null,
+    "officialSource": "https://www.etsi.org/deliver/etsi_ts/103400_103499/103458/01.01.01_60/ts_103458v010101p.pdf",
+    "linkLabel": "Official source (no DOI)",
+    "noDoiReason": "The official PDF title page identifies the June 2018 edition. No DOI is displayed in that selected standard.",
+    "catalogId": null,
+    "checkedUtc": "2026-12-17",
+    "note": "Exhibit 14 — ABAC and ETSI: Clauses 4 to 7 list high-level requirements for mobile, federated wireless, IoT and cloud use; the IoT clause is where data bundled with its own access policy is motivated."
+  },
+  {
+    "label": "NIST guide to attribute-based access control",
+    "citation": "Vincent C. Hu, David Ferraiolo, Rick Kuhn, Adam Schnitzer, Kenneth Sandlin, Robert Miller and Karen Scarfone, “Guide to Attribute Based Access Control (ABAC) Definition and Considerations,” NIST Special Publication 800-162, National Institute of Standards and Technology, January 2014 (includes updates as of August 2019).",
+    "doi": "10.6028/NIST.SP.800-162",
+    "catalogId": null,
+    "checkedUtc": "2026-12-17",
+    "note": "Exhibit 14 — ABAC and ETSI: Defines the decision point and enforcement point that the modeled ABAC column stands in for; ABE replaces neither the definition nor its policy language."
+  }
+]

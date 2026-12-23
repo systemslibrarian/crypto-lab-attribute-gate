@@ -78,7 +78,7 @@ test('Challenge result and Further reading have no WCAG A/AA violations in the s
   await page.locator('#student-trials').fill('10');
   await page.locator('#student-run').click();
   await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 180_000 });
-  await expect(page.locator('#lecture-reading')).toBeVisible();
+  await expect(page.locator('#further-reading')).toBeVisible();
   await scan(page, 'Challenge complete and Further reading visible');
   expect(errors, errors.join('\n')).toEqual([]);
 });

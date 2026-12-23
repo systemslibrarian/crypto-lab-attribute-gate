@@ -6,7 +6,7 @@
   "description": "Browser lessons for FAME, FABESA, RW15 multi-authority ABE, and bounded epoch rewrap over BLS12-381.",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "npm run reading:check && tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -15,7 +15,9 @@
     "test:e2e": "playwright test",
     "vectors:update": "UPDATE_VECTORS=1 vitest run src/fame/vectors.test.ts src/extension-vectors.test.ts",
     "test:mutations": "node scripts/mutations.mjs",
-    "test:challenge-mutations": "node scripts/challenge-mutations.mjs"
+    "test:challenge-mutations": "node scripts/challenge-mutations.mjs",
+    "reading:write": "node scripts/reading-sync.mjs write",
+    "reading:check": "node scripts/reading-sync.mjs check"
   },
   "dependencies": {
     "@noble/curves": "^2.5.0",

@@ -1,7 +1,7 @@
 {
   "checkedUtc": "2026-12-21T15:20:52.913670+00:00",
   "scope": "Existing construction-reading bibliography: DOI, author, title, year and edition metadata plus passive citation/interface checks. Existing scientific notes, cryptographic implementations and attack exercises not re-evaluated or changed.",
-  "sectionSelector": "#lecture-reading",
+  "sectionSelector": "#further-reading",
   "displayOrder": [
     "EP2017-0807",
     "CL328",

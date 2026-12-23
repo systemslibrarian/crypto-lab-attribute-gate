@@ -1,0 +1,8 @@
+[
+  { "id": "ibe-gate", "title": "IBE Gate" },
+  { "id": "pairing-gate", "title": "Pairing Gate" },
+  { "id": "hpke-envelope", "title": "HPKE Envelope" },
+  { "id": "shamir-gate", "title": "Shamir Gate" },
+  { "id": "threshold-decrypt", "title": "Threshold Decrypt" },
+  { "id": "credential-veil", "title": "Credential Veil" }
+]

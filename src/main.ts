@@ -1,9 +1,9 @@
 /**
- * Bootstrap. The chrome (top bar, hero, footer) is in index.html so it renders
- * with JavaScript disabled; everything below the hero is built here.
+ * Bootstrap. The chrome (top bar, hero, exhibit strip, Further reading, Related
+ * demos, footer) is in index.html so it renders with JavaScript disabled; the
+ * exhibits and the Challenge are built here.
  */
 import './style.css';
-import { readingSectionMarkup } from './reading';
 import { App } from './ui/app';
 
 const root = document.getElementById('exhibits');
@@ -54,12 +54,34 @@ if (root instanceof HTMLElement) {
   activateChallengeHash();
   window.addEventListener('hashchange', activateChallengeHash);
 
-  const reading = document.createElement('section');
-  reading.id = 'lecture-reading';
-  reading.className = 'lecture-reading';
-  reading.setAttribute('aria-labelledby', 'lecture-reading-title');
-  reading.innerHTML = readingSectionMarkup();
-  root.insertAdjacentElement('afterend', reading);
+  // The exhibit strip underlines the exhibit being read: the last one whose top has passed just
+  // under the sticky top bar (each target's scroll-margin-top is 5rem).
+  const stripLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.exhibit-strip-item'));
+  const stripTargets = stripLinks.map((link) => {
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) throw new Error(`the exhibit strip links to ${link.hash}, which is not on the page`);
+    return target;
+  });
+  let stripFrame = 0;
+  const markCurrentExhibit = (): void => {
+    stripFrame = 0;
+    let current = -1;
+    stripTargets.forEach((target, index) => {
+      if (target.getBoundingClientRect().top <= 96) current = index;
+    });
+    stripLinks.forEach((link, index) => {
+      if (index === current) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!stripFrame) stripFrame = requestAnimationFrame(markCurrentExhibit);
+    },
+    { passive: true },
+  );
+  markCurrentExhibit();
 
   void mounting.then(() => {
     document.documentElement.setAttribute('data-app-ready', 'true');
