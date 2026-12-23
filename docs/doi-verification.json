@@ -10,6 +10,10 @@
     "CL19554",
     "CL433",
     "CL305",
+    "EP2020-0460",
+    "CL31783",
+    "ARX-1809.06015v2",
+    "CL434",
     "ETSI-TS-103532",
     "ETSI-TS-103458",
     "NIST-SP-800-162"
@@ -254,6 +258,90 @@
       "sourcePaperId": "CL305",
       "displayCitation": "Vipul Goyal, Omkant Pandey, Amit Sahai and Brent Waters, “Attribute-Based Encryption for Fine-Grained Access Control of Encrypted Data,” Proceedings of the 13th ACM Conference on Computer and Communications Security, 2006, pp. 89–98",
       "catalogTitleAtCheck": "Attribute-Based Encryption for Fine-Grained Access Control of Encrypted Data"
+    },
+    {
+      "doi": "10.1007/978-3-030-75539-3_5",
+      "title": "A Bunch of Broken Schemes: A Simple yet Powerful Linear Approach to Analyzing Security of Attribute-Based Encryption",
+      "authors": [
+        "Marloes Venema",
+        "Greg Alpár"
+      ],
+      "year": 2021,
+      "publisher": "Springer",
+      "venue": "Topics in Cryptology – CT-RSA 2021, Lecture Notes in Computer Science",
+      "pages": "100-125",
+      "officialSource": "https://doi.org/10.1007/978-3-030-75539-3_5",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-75539-3_5",
+      "catalogId": "EP2020-0460",
+      "sourcePaperId": "EP2020-0460",
+      "displayCitation": "Marloes Venema and Greg Alpár, “A Bunch of Broken Schemes: A Simple yet Powerful Linear Approach to Analyzing Security of Attribute-Based Encryption,” Topics in Cryptology – CT-RSA 2021, Lecture Notes in Computer Science, 2021, pp. 100–125",
+      "catalogTitleAtCheck": "A Bunch of Broken Schemes: A Simple yet Powerful Linear Approach to Analyzing Security of Attribute-Based Encryption",
+      "catalogEditionNote": "The catalog row dates the work 2020, the year of its IACR ePrint report 2020/460; the DOI identifies the CT-RSA 2021 publisher edition, which OpenAlex dates 2021. OpenAlex holds no abstract for this DOI, so the note keeps to what the title states.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.48550/arXiv.2002.07811",
+      "title": "Collusion Attacks on Decentralized Attributed-Based Encryption: Analyses and a Solution",
+      "authors": [
+        "Ehsan Meamari",
+        "Hao Guo",
+        "Chien-Chung Shen",
+        "Junbeom Hur"
+      ],
+      "year": 2020,
+      "publisher": "arXiv",
+      "venue": "arXiv preprint arXiv:2002.07811",
+      "officialSource": "https://arxiv.org/abs/2002.07811",
+      "metadataSource": "https://api.openalex.org/works/doi:10.48550/arXiv.2002.07811",
+      "catalogId": "CL31783",
+      "sourcePaperId": "CL31783",
+      "displayCitation": "Ehsan Meamari, Hao Guo, Chien-Chung Shen and Junbeom Hur, “Collusion Attacks on Decentralized Attributed-Based Encryption: Analyses and a Solution,” arXiv preprint arXiv:2002.07811, 2020",
+      "catalogTitleAtCheck": "Collusion Attacks on Decentralized Attributed-Based Encryption: Analyses and a Solution",
+      "editionNote": "Preprint. An OpenAlex title search found no published edition, so the arXiv DOI is cited. The title’s “Attributed-Based” is the authors’ own wording.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1109/ACCESS.2019.2953300",
+      "title": "Ciphertext Outdate Attacks on the Revocable Attribute-Based Encryption Scheme With Time Encodings",
+      "authors": [
+        "Kwangsu Lee"
+      ],
+      "year": 2019,
+      "publisher": "IEEE",
+      "venue": "IEEE Access",
+      "volume": "7",
+      "pages": "165122-165126",
+      "officialSource": "https://doi.org/10.1109/ACCESS.2019.2953300",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/ACCESS.2019.2953300",
+      "catalogId": "ARX-1809.06015v2",
+      "sourcePaperId": "ARX-1809.06015v2",
+      "displayCitation": "Kwangsu Lee, “Ciphertext Outdate Attacks on the Revocable Attribute-Based Encryption Scheme With Time Encodings,” IEEE Access, 7, 2019, pp. 165122–165126",
+      "catalogTitleAtCheck": "Ciphertext Outdate Attacks on the Revocable Attribute-Based Encryption Scheme with Time Encodings",
+      "catalogEditionNote": "The catalog row carries the arXiv DOI 10.48550/arxiv.1809.06015. OpenAlex resolves that DOI to this IEEE Access record, which lists arXiv 1809.06015 among its identifiers, so the published edition’s DOI is cited.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1007/s10623-022-01093-5",
+      "title": "Systematizing core properties of pairing-based attribute-based encryption to uncover remaining challenges in enforcing access control in practice",
+      "authors": [
+        "Marloes Venema",
+        "Greg Alpár",
+        "Jaap-Henk Hoepman"
+      ],
+      "year": 2022,
+      "publisher": "Springer Nature",
+      "venue": "Designs, Codes and Cryptography",
+      "volume": "91",
+      "issue": "1",
+      "pages": "165-220",
+      "officialSource": "https://doi.org/10.1007/s10623-022-01093-5",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s10623-022-01093-5",
+      "catalogId": "CL434",
+      "sourcePaperId": "CL434",
+      "displayCitation": "Marloes Venema, Greg Alpár and Jaap-Henk Hoepman, “Systematizing core properties of pairing-based attribute-based encryption to uncover remaining challenges in enforcing access control in practice,” Designs, Codes and Cryptography, 91(1), pp. 165–220, published online September 2022",
+      "catalogTitleAtCheck": "Systematizing Core Properties of Pairing-Based Attribute-Based Encryption to Uncover Remaining Challenges in Enforcing Access Control in Practice",
+      "catalogEditionNote": "The catalog row is the IACR ePrint report 2021/1172, dated 2021, with no DOI. This DOI identifies the journal edition; OpenAlex gives publication year 2022 and date 2022-09-06.",
+      "checkedUtc": "2026-12-23"
     },
     {
       "doi": "10.6028/NIST.SP.800-162",

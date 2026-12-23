@@ -56,6 +56,38 @@
     "note": "Exhibit 12 — key policy: The introduction’s two-analyst example and the audit-log application near the end are the scenario retold here; the key-policy idea itself is the paper’s contribution. Exhibit 13 — Fuzzy IBE and GPSW: The Section 4 construction chooses one polynomial per tree node from the root down and decrypts from the leaves up by Lagrange interpolation; compare it with the tree exhibit’s gate table."
   },
   {
+    "label": "Attacks on published ABE schemes",
+    "citation": "Marloes Venema and Greg Alpár, “A Bunch of Broken Schemes: A Simple yet Powerful Linear Approach to Analyzing Security of Attribute-Based Encryption,” Topics in Cryptology – CT-RSA 2021, Lecture Notes in Computer Science, 2021, pp. 100–125.",
+    "doi": "10.1007/978-3-030-75539-3_5",
+    "catalogId": "EP2020-0460",
+    "checkedUtc": "2026-12-23",
+    "note": "Exhibit 5 — collusion resistance: Introduces a simple linear approach to analyzing the security of attribute-based encryption and applies it to a bunch of schemes that it shows to be broken. Every ABE paper claims collusion resistance; this exhibit checks that claim for FAME by computing the term that refuses to cancel."
+  },
+  {
+    "label": "Collusion attacks on decentralized ABE",
+    "citation": "Ehsan Meamari, Hao Guo, Chien-Chung Shen and Junbeom Hur, “Collusion Attacks on Decentralized Attributed-Based Encryption: Analyses and a Solution,” arXiv preprint arXiv:2002.07811, 2020.",
+    "doi": "10.48550/arXiv.2002.07811",
+    "catalogId": "CL31783",
+    "checkedUtc": "2026-12-23",
+    "note": "Exhibit 10 — RW15: Decentralizing ABE answers key escrow, where a single authority can issue itself keys that decrypt every ciphertext, but it raises collusion attacks. The preprint reviews two known kinds, adds a third between authorities and data users, and shows six existing decentralized schemes vulnerable to it; compare this exhibit’s raw cross-GID pool and its compromised Hospital authority."
+  },
+  {
+    "label": "Attack on a revocable ABE scheme",
+    "citation": "Kwangsu Lee, “Ciphertext Outdate Attacks on the Revocable Attribute-Based Encryption Scheme With Time Encodings,” IEEE Access, 7, 2019, pp. 165122–165126.",
+    "doi": "10.1109/ACCESS.2019.2953300",
+    "catalogId": "ARX-1809.06015v2",
+    "checkedUtc": "2026-12-23",
+    "note": "Exhibit 11 — update boundary: Shows that in Xu et al.’s revocable ABE scheme, which updates ciphertexts and revokes users, a cloud server that gathers the invalidated credentials of revoked users can obtain the plaintext of stored ciphertexts, and that the scheme can still be secure in a weaker model where the server obtains no such credentials. Here too, revoked key material keeps its value: Bob’s old key still opens the retained epoch-1 snapshot."
+  },
+  {
+    "label": "Systematization of pairing-based ABE in practice",
+    "citation": "Marloes Venema, Greg Alpár and Jaap-Henk Hoepman, “Systematizing core properties of pairing-based attribute-based encryption to uncover remaining challenges in enforcing access control in practice,” Designs, Codes and Cryptography, 91(1), pp. 165–220, published online September 2022.",
+    "doi": "10.1007/s10623-022-01093-5",
+    "catalogId": "CL434",
+    "checkedUtc": "2026-12-23",
+    "note": "Exhibit 14 — ABAC and ETSI: A systematized overview of pairing-based ABE schemes and their core properties, set against real-world access-control requirements and including multi-authority variants without a central authority; it shows that a few challenges remain before ABE can enforce access control in practice. Read it beside this exhibit’s comparison of a modeled ABAC decision with real decryptions."
+  },
+  {
     "label": "ETSI standard for attribute-based encryption",
     "citation": "ETSI, “CYBER; Attribute Based Encryption for Attribute Based Access Control,” Technical Specification ETSI TS 103 532 V1.2.1, May 2021.",
     "doi": null,

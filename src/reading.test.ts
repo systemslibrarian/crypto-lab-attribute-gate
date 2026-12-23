@@ -11,6 +11,10 @@ const expected = [
   ['CL19554', '10.1109/SP.2007.11'],
   ['CL433', '10.1007/11426639_27'],
   ['CL305', '10.1145/1180405.1180418'],
+  ['EP2020-0460', '10.1007/978-3-030-75539-3_5'],
+  ['CL31783', '10.48550/arXiv.2002.07811'],
+  ['ARX-1809.06015v2', '10.1109/ACCESS.2019.2953300'],
+  ['CL434', '10.1007/s10623-022-01093-5'],
   // The two ETSI standards and the NIST guide have no catalog row.
   [null, 'https://www.etsi.org/deliver/etsi_ts/103500_103599/103532/01.02.01_60/ts_103532v010201p.pdf'],
   [null, 'https://www.etsi.org/deliver/etsi_ts/103400_103499/103458/01.01.01_60/ts_103458v010101p.pdf'],
@@ -24,11 +28,12 @@ const generatedSection = page.slice(
 );
 
 describe('Further reading data', () => {
-  it('pins the ten reviewed sources and verified identifiers in order', () => {
+  it('pins the fourteen reviewed sources and verified identifiers in order', () => {
     expect(READING_LIST).toHaveLength(expected.length);
     expect(READING_LIST.map((record) => [record.catalogId, record.doi ?? record.officialSource])).toEqual(expected);
     expect(READING_LIST.slice(0, 5).every((record) => record.checkedUtc === '2026-12-13')).toBe(true);
-    expect(READING_LIST.slice(5).every((record) => record.checkedUtc === '2026-12-17')).toBe(true);
+    expect([...READING_LIST.slice(5, 7), ...READING_LIST.slice(11)].every((record) => record.checkedUtc === '2026-12-17')).toBe(true);
+    expect(READING_LIST.slice(7, 11).every((record) => record.checkedUtc === '2026-12-23')).toBe(true);
   });
 
   it('names only existing exhibits and keeps decimal DOI fractions out of note prose', () => {
