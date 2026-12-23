@@ -16,6 +16,15 @@ export const CARDIOLOGIST = 1;
 const DOCTOR_LABEL = 'Doctor:1';
 const CARDIOLOGY_LABEL = 'Cardiology:1';
 
+/** For tests only. */
+export interface AttributeChallengeOptions {
+  /**
+   * Issue both attributes to one holder, so that a coherent key exists. This
+   * is the positive control: it shows that the win rule can be met at all.
+   */
+  readonly coherentHolder?: 'bob' | 'eve';
+}
+
 /**
  * One fresh FAME collusion game. The three returned bits select the holder for
  * (1) sk0/skPrime, (2) the Doctor component and (3) the Cardiology component.
@@ -24,12 +33,15 @@ const CARDIOLOGY_LABEL = 'Cardiology:1';
  */
 export async function createAttributeChallenge(
   rng: RandomSource = secureRandom,
+  options: AttributeChallengeOptions = {},
 ): Promise<StudentGame<Uint8Array>> {
   const authority = setup(rng);
   const policy = and([attr('Doctor', 'challenge-doctor'), attr('Cardiology', 'challenge-cardiology')], 'challenge-and');
   const msp = policyToMsp(policy);
-  const doctor = keygen(authority.msk, [DOCTOR_LABEL], rng, 'challenge-doctor').key;
-  const cardiologist = keygen(authority.msk, [CARDIOLOGY_LABEL], rng, 'challenge-cardiology').key;
+  const bobLabels = options.coherentHolder === 'bob' ? [DOCTOR_LABEL, CARDIOLOGY_LABEL] : [DOCTOR_LABEL];
+  const eveLabels = options.coherentHolder === 'eve' ? [DOCTOR_LABEL, CARDIOLOGY_LABEL] : [CARDIOLOGY_LABEL];
+  const doctor = keygen(authority.msk, bobLabels, rng, 'challenge-doctor').key;
+  const cardiologist = keygen(authority.msk, eveLabels, rng, 'challenge-cardiology').key;
   const holders = [doctor, cardiologist] as const;
   const { element } = randomGT(rng, 'challenge-record-key');
   const { ciphertext } = encrypt(authority.pk, policy, msp, element, rng, 'challenge-ciphertext');
@@ -46,7 +58,7 @@ export async function createAttributeChallenge(
       const selectors = readBytes(raw, 'build_input()', { exact: SELECTOR_BYTES });
       selectors.forEach((selector, index) => {
         if (selector !== DOCTOR && selector !== CARDIOLOGIST) {
-          throw new TypeError(`build_input() byte ${index} must be 0 or 1.`);
+          throw new TypeError(`build_input() byte ${index} must be 0 or 1 (0 = Bob, 1 = Eve), but it is ${selector}.`);
         }
       });
       return selectors;
@@ -59,7 +71,7 @@ export async function createAttributeChallenge(
         return {
           won: false,
           title: 'Selected component is absent',
-          detail: 'Bob holds Doctor and Eve holds Cardiology. A selector cannot manufacture a component its chosen holder was never issued.',
+          detail: 'Bob has only a Doctor component and Eve has only a Cardiology component. Your bytes asked a holder for a component that this holder never received, so no key was built and nothing was decrypted.',
           record: {
             selectors: Array.from(selectors),
             decryption_ran: false,
@@ -97,8 +109,8 @@ export async function createAttributeChallenge(
         won,
         title: won ? 'Fresh target authenticated' : 'Collusion splice rejected',
         detail: won
-          ? 'The selected pieces recovered the fresh FAME secret and the AES-GCM record authenticated.'
-          : 'The policy rows were present, but the mixed per-user randomization recovered the wrong group element and AES-GCM rejected the fresh record.',
+          ? 'All parts of the key came from one holder, so FAME decryption returned the right value and the AES-GCM check accepted the fresh record.'
+          : 'The spliced key had both components that the policy asks for, so FAME decryption ran. But each key is blinded with its own random values, and the blinding of the borrowed component does not cancel against the other key\'s sk0 and sk\'. Decryption returned a wrong value, and the AES-GCM check rejected the fresh record.',
         record: {
           selectors: Array.from(selectors),
           decryption_ran: true,

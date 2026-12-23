@@ -115,8 +115,8 @@ export const READING_DATA = {
       { paper: 'nist162', why: 'Defines the decision point and enforcement point that the modeled ABAC column stands in for; ABE replaces neither the definition nor its policy language.' },
     ],
     challenge: [
-      { paper: 'fame', why: 'The construction figure identifies the global and per-attribute pieces the three selector bytes splice in the measured game.' },
-      { paper: 'bsw', why: 'The original collusion-resistance motivation explains why combining individually insufficient keys is the relevant attack objective.' },
+      { paper: 'fame', why: 'The construction figure gives the parts of a KeyGen key: sk0, one component per attribute, and sk\'. Your 3 bytes take these parts from Bob or Eve.' },
+      { paper: 'bsw', why: 'The abstract states that the scheme is secure against collusion attacks. This game tries such an attack on FAME: two users pool keys that each fail the policy alone.' },
     ],
   },
   labels: {

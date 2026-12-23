@@ -11,14 +11,14 @@ const sourceFile = 'src/attribute-challenge.ts';
 const cases = [
   {
     name: 'Doctor-only holder is issued Cardiology too',
-    before: "const doctor = keygen(authority.msk, [DOCTOR_LABEL], rng, 'challenge-doctor').key;",
-    after: "const doctor = keygen(authority.msk, [DOCTOR_LABEL, CARDIOLOGY_LABEL], rng, 'challenge-doctor').key;",
+    before: "const bobLabels = options.coherentHolder === 'bob' ? [DOCTOR_LABEL, CARDIOLOGY_LABEL] : [DOCTOR_LABEL];",
+    after: "const bobLabels = options.coherentHolder === 'bob' ? [DOCTOR_LABEL, CARDIOLOGY_LABEL] : [DOCTOR_LABEL, CARDIOLOGY_LABEL];",
     owner: 'independently reproduces every selector fixture with real BLS12-381 FAME',
   },
   {
     name: 'Cardiology-only holder is issued Doctor too',
-    before: "const cardiologist = keygen(authority.msk, [CARDIOLOGY_LABEL], rng, 'challenge-cardiology').key;",
-    after: "const cardiologist = keygen(authority.msk, [DOCTOR_LABEL, CARDIOLOGY_LABEL], rng, 'challenge-cardiology').key;",
+    before: "const eveLabels = options.coherentHolder === 'eve' ? [DOCTOR_LABEL, CARDIOLOGY_LABEL] : [CARDIOLOGY_LABEL];",
+    after: "const eveLabels = options.coherentHolder === 'eve' ? [DOCTOR_LABEL, CARDIOLOGY_LABEL] : [DOCTOR_LABEL, CARDIOLOGY_LABEL];",
     owner: 'independently reproduces every selector fixture with real BLS12-381 FAME',
   },
   {
@@ -50,6 +50,30 @@ const cases = [
     before: 'const won = opened.ok && opened.plaintext === targetRecord;',
     after: 'const won = !opened.ok;',
     owner: 'runs both strongest splices through decryption and rejects their tags',
+  },
+  {
+    name: 'an opened record is compared with the wrong text, so no key ever wins',
+    before: 'const won = opened.ok && opened.plaintext === targetRecord;',
+    after: 'const won = opened.ok && opened.plaintext === targetRecord.toUpperCase();',
+    owner: 'opens the record with a coherent key, and fails once one part comes from the other holder',
+  },
+  {
+    name: 'global selector is ignored',
+    before: 'const global = holders[globalHolder]!;',
+    after: 'const global = holders[globalHolder * 0 + DOCTOR]!;',
+    owner: 'opens the record with a coherent key, and fails once one part comes from the other holder',
+  },
+  {
+    name: "sk' always comes from Bob",
+    before: 'skPrime: global.skPrime,',
+    after: 'skPrime: holders[DOCTOR]!.skPrime,',
+    owner: 'opens the record with a coherent key, and fails once one part comes from the other holder',
+  },
+  {
+    name: 'game scalars come from a fixed source',
+    before: 'rng: RandomSource = secureRandom,',
+    after: 'rng: RandomSource = { ...secureRandom, scalar: () => 7n, nonZeroScalar: () => 7n },',
+    owner: 'draws every game secret from the crypto random source by default',
   },
   {
     name: 'plain arrays are accepted as Python bytes',

@@ -49,7 +49,7 @@ test.describe('Python Challenge', () => {
     expect(pythonRequests).toEqual([]);
   });
 
-  test('both strongest splices and a random selector authenticate no fresh records', async ({ page }) => {
+  test('both strongest splices and a missing-component answer open no fresh records', async ({ page }) => {
     await enter(page);
     await loadWorked(page);
     expect(await runBatch(page)).toBe(0);
@@ -60,6 +60,23 @@ test.describe('Python Challenge', () => {
     await page.locator('#student-code').fill('def build_input() -> bytes:\n    return bytes([0, 0, 0])\n');
     expect(await runBatch(page)).toBe(0);
     await expect(page.locator('#student-trial')).toContainText('Selected component is absent');
+  });
+
+  test('the quick reference and the trial limit match this game, and a Challenge link lands below the top bar', async ({ page }) => {
+    await enter(page);
+    await expect(page.locator('html')).toHaveAttribute('data-app-ready', 'true', { timeout: 180_000 });
+    const reference = page.locator('#student-python-reference');
+    await expect(reference).not.toContainText('serialized bytes');
+    await expect(reference).toContainText('takes no oracle and returns exactly 3 bytes, each 0 (Bob) or 1 (Eve)');
+    await expect(page.locator('#challenge')).toContainText('10–20 for a batch.');
+    // A link to #challenge scrolls the panel to the top; its first line must not hide under the sticky bar.
+    await page.evaluate(() => { location.hash = ''; scrollTo(0, 0); });
+    await page.evaluate(() => { location.hash = '#challenge'; });
+    await expect.poll(async () => page.evaluate(() => {
+      const bar = document.querySelector('.cl-topbar')!.getBoundingClientRect();
+      const kicker = document.querySelector('#challenge .section-index')!.getBoundingClientRect();
+      return kicker.top >= bar.bottom && kicker.top < innerHeight / 2;
+    })).toBe(true);
   });
 
   test('edits retire results, no-op events preserve them, reruns are fresh, and duplicate submissions are ignored', async ({ page }) => {

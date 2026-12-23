@@ -10,5 +10,20 @@
     { "selectors": [1, 0, 1], "decryption_ran": true, "authenticated": false },
     { "selectors": [1, 1, 0], "decryption_ran": false, "authenticated": false },
     { "selectors": [1, 1, 1], "decryption_ran": false, "authenticated": false }
-  ]
+  ],
+  "results_note": "The page and the kit must show these exact titles and details for the three kinds of result.",
+  "results": {
+    "absent": {
+      "title": "Selected component is absent",
+      "detail": "Bob has only a Doctor component and Eve has only a Cardiology component. Your bytes asked a holder for a component that this holder never received, so no key was built and nothing was decrypted."
+    },
+    "rejected": {
+      "title": "Collusion splice rejected",
+      "detail": "The spliced key had both components that the policy asks for, so FAME decryption ran. But each key is blinded with its own random values, and the blinding of the borrowed component does not cancel against the other key's sk0 and sk'. Decryption returned a wrong value, and the AES-GCM check rejected the fresh record."
+    },
+    "opened": {
+      "title": "Fresh target authenticated",
+      "detail": "All parts of the key came from one holder, so FAME decryption returned the right value and the AES-GCM check accepted the fresh record."
+    }
+  }
 }
