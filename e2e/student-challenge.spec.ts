@@ -68,6 +68,12 @@ test.describe('Python Challenge', () => {
     const reference = page.locator('#student-python-reference');
     await expect(reference).not.toContainText('serialized bytes');
     await expect(reference).toContainText('takes no oracle and returns exactly 3 bytes, each 0 (Bob) or 1 (Eve)');
+    // The two complete splices are the answer to the card's predict question: only the solution names them.
+    await expect(page.locator('#challenge .student-classroom')).toContainText('Before you run anything');
+    for (const answer of ['0, 0, 1', '1, 0, 1']) {
+      await expect(reference).not.toContainText(answer);
+      await expect(page.locator('#challenge .student-classroom')).not.toContainText(answer);
+    }
     await expect(page.locator('#challenge')).toContainText('10–20 for a batch.');
     // A link to #challenge scrolls the panel to the top; its first line must not hide under the sticky bar.
     await page.evaluate(() => { location.hash = ''; scrollTo(0, 0); });

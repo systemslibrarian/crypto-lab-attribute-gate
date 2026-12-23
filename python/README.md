@@ -22,7 +22,7 @@ Write `def build_input() -> bytes:`. It takes no oracle. It returns exactly
 2. byte 1: who gives the Doctor component;
 3. byte 2: who gives the Cardiology component.
 
-For example, `return bytes([0, 0, 1])`.
+For example, `return bytes([0, 0, 0])`, as in the starter.
 
 ## How a game ends
 
@@ -56,27 +56,29 @@ python3 -m unittest discover -s tests -v
 or fewer it prints the result of each game. It ends with the number of wins
 and a 95% Wilson interval, as the page does.
 
+As on the page, your program runs in a separate Python process. Only its 3
+bytes come back to `run_game.py`, which holds the game. One game may take at
+most 4 seconds, and an error ends the whole run without a success rate.
+
 ## What is in the kit
 
 - `starters/build_input.py`: the starter from the page. Start here.
 - `solutions/strongest_splice.py`: the worked answer, with comments.
-- `oracle.py`: the game. It makes the authority, the keys and the record only
-  after your program has answered, so nothing secret exists while your
-  program runs.
+- `oracle.py`: the game. `run_game.py` loads it in its own process, never in
+  your program's process. It makes the authority, the keys and the record
+  after your program has answered.
 - `fame_model.py`: the FAME equations. The page runs real FAME over the
   BLS12-381 curve. This file writes every group element as its exponent, so
   a pairing becomes a multiplication of two numbers. It shows the same
   algebra; it is not real ABE and it is not secure.
-- `run_game.py` and `labkit/`: the runner and the byte helpers (`hex`, `xor`,
-  `blocks`, `concat`, `equal`, `complement`, `fill`) that the page also has.
+- `run_game.py`: the runner. It starts your program in a separate Python
+  process and judges the 3 bytes that come back.
+- `labkit/`: the byte helpers (`hex`, `xor`, `blocks`, `concat`, `equal`,
+  `complement`, `fill`) that the page also has.
 - `fixtures/selectors.json`: the result of all 8 answers in one fixed game,
   checked by the page's tests and by this kit's tests.
 - `kp_gpsw_model.py`: a separate model that checks the lab's KP-FAME and GPSW
   vectors. You do not need it for the Challenge.
-
-Your program runs in the same Python process as the kit, so it could change
-the kit's own code. A "win" made that way says nothing about FAME; the page,
-where your program runs in an isolated worker, is the place to measure.
 
 0 wins in a sample is evidence about these attempts, not a proof that FAME
 resists collusion.

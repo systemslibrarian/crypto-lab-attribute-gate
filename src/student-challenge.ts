@@ -25,7 +25,7 @@ export const PYTHON_STRONGEST_SPLICE = `def build_input() -> bytes:
 `;
 
 /** The shared quick reference says that build_input() returns serialized bytes. Here it returns 3 selector bytes. */
-export const QUICK_REFERENCE_ANSWER = 'In this Challenge, <code>build_input()</code> takes no oracle and returns exactly 3 bytes, each 0 (Bob) or 1 (Eve): <code>return bytes([0, 0, 1])</code>. A list, a text or a number is refused.';
+export const QUICK_REFERENCE_ANSWER = 'In this Challenge, <code>build_input()</code> takes no oracle and returns exactly 3 bytes, each 0 (Bob) or 1 (Eve): <code>return bytes([0, 0, 0])</code>. A list, a text or a number is refused.';
 
 const exercise: StudentExercise<Uint8Array> = {
   id: 'fame-collusion-build',
@@ -53,7 +53,7 @@ const exercise: StudentExercise<Uint8Array> = {
     pythonSource: PYTHON_STRONGEST_SPLICE,
     title: 'The strongest splice',
     prediction: 'The key has both components that the policy asks for, so decryption runs. Still, no record opens: expect 0 wins out of 10.',
-    explanation: "Only the answers 0, 0, 1 and 1, 0, 1 build a complete key, because Bob must give Doctor and Eve must give Cardiology. Both run FAME decryption, and both fail. KeyGen blinds every component of a key with that key's own fresh random values r1 and r2, and the blinding cancels only against the sk0 and sk' of the same key. The borrowed component leaves a leftover factor, so decryption returns a wrong value and AES-GCM rejects the record. A key whose parts all come from one holder would open it. The exhibit “Where ABE came from” (13) shows an older design without per-user random values, where pooling keys does open the record.",
+    explanation: "Only the answers 0, 0, 1 and 1, 0, 1 build a complete key, because Bob must give Doctor and Eve must give Cardiology. Both run FAME decryption, and both fail. KeyGen blinds every component of a key with that key's own fresh random values r1 and r2, and the blinding cancels only against the sk0 and sk' of the same key. The borrowed component leaves a leftover factor, so decryption returns a wrong value and AES-GCM rejects the record. A key whose parts all come from one holder would open it. The exhibit “Where ABE came from” (13) shows a broken design without per-user random values, where pooling keys does open the record.",
   },
   createGame: () => createAttributeChallenge(),
 };
@@ -78,7 +78,7 @@ export function mountAttributeChallenge(panel: HTMLElement): void {
       steps: [
         'List which holder has which component: Bob has Doctor, Eve has Cardiology.',
         'Before you run anything, write down which of the 8 possible answers build a key with both components, and how many of 10 records you expect them to open.',
-        'Run 0, 0, 1 and then 1, 0, 1, and compare the results with your prediction.',
+        'Run each answer from your list as its own batch, and compare the results with your prediction.',
         'Press Step one a few times with a program that returns random bytes. Which answers fail before decryption, and which fail after it?',
         'Use the Collusion exhibit (05) to explain why a key that satisfies the policy still decrypts to a wrong value.',
       ],
