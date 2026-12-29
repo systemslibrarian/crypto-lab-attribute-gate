@@ -41,7 +41,9 @@ if (root instanceof HTMLElement) {
     observer.disconnect();
     void ensureChallengeMounted();
   }, { rootMargin: '300px' });
-  observer.observe(challengePanel);
+  // An observer reports only changes, so a reader who jumps past the Challenge (find in page, or a reload
+  // that keeps the place) never brings it near the screen. Watching what follows it loads the panel for them too.
+  for (const block of [challengePanel, ...document.querySelectorAll('#further-reading, .related-demos, .scripture-footer')]) observer.observe(block);
 
   const challengeHashes = new Set(['#challenge', '#attack-challenge', '#student-adversary']);
   const activateChallengeHash = (): void => {
