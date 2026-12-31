@@ -201,6 +201,10 @@ npx playwright install chromium   # once, before either browser suite
 
 The downloadable `python/` kit mirrors the browser contract with `oracle.py`, a `run_game.py` that runs the student's program in a separate Python process and judges only the returned bytes, the suite's shared byte helpers (the same helpers the page loads), a starter, the strongest-splice solution, fixtures and fifteen native tests (fixture, coherent-key control, freshness, the page's refusal words, byte-like answers, a game that is not in the program's process and cannot be changed from it, program errors, the 4-second limit, the command line), and `kp_gpsw_model.py` adds nine more: an independent exponent-level model of KP-FAME and GPSW that recomputes every scalar, matrix, share and open/closed outcome in `vectors/kpfame-vectors.json` and `vectors/gpsw-vectors.json` (`cd python && python3 -m unittest discover -s tests`, which CI runs before deploying). Its exponent-level FAME model independently checks the construction's algebra and uses `cryptography` for HKDF and AES-GCM; the browser remains the authoritative real BLS12-381 implementation.
 
+## Curve status · Dec 2026
+
+Reviewed **31 December 2026**. **OFFICIAL ACTION:** on 30 December 2026, ODNI, ONCD, NSA, CISA and NIST put **pairing-based cryptography** in the group to mitigate immediately, as part of the move to post-quantum cryptography. This lab computes pairings on BLS12-381, so that group includes it. The statement does not name BLS12-381, and it publishes no attack, cost, or security level. [Joint statement](https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography) · [dated notice and sources](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md)
+
 ## Further Reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
